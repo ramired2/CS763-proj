@@ -12,7 +12,11 @@ services:
       context: .
       target: runtime
     environment:
-      DATABASE_URL: "postgresql://eval_gateway:${POSTGRES_PASSWORD:-local-development-password}@db:5432/eval_gateway"
+      DATABASE_URL: "postgresql://eval_gateway:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/eval_gateway"
+      AUTH_JWT_PUBLIC_KEY: "${AUTH_JWT_PUBLIC_KEY:?Set AUTH_JWT_PUBLIC_KEY}"
+      AUTH_JWT_ISSUER: "${AUTH_JWT_ISSUER:?Set AUTH_JWT_ISSUER}"
+      AUTH_JWT_AUDIENCE: "${AUTH_JWT_AUDIENCE:?Set AUTH_JWT_AUDIENCE}"
+      REVIEW_ENCRYPTION_KEY: "${REVIEW_ENCRYPTION_KEY:?Set REVIEW_ENCRYPTION_KEY}"
     ports:
       - "8000:8000"
     depends_on:
@@ -41,7 +45,7 @@ services:
     environment:
       POSTGRES_DB: eval_gateway
       POSTGRES_USER: eval_gateway
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-password}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
