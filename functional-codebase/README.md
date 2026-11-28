@@ -30,7 +30,12 @@ uvicorn app.main:app --reload
 
 The JWT issuer signs tokens with an RS256 or ES256 private key held outside this
 service. This API verifies them with `AUTH_JWT_PUBLIC_KEY`, requires `exp`,
-`iss`, `aud`, and `sub`, and checks `sub` against the local user store. Never
+`iss`, `aud`, `sub`, and a single `roles` value (`faculty_instructor`,
+`student_peer`, or `admin`). The role must match the provisioned local account;
+permissions and review type are taken from the verified token role, never from
+request-body fields. For example, issue a mock token with
+`--sub faculty-501 --roles faculty_instructor`. The API checks `sub` against
+the local user store. Never
 commit private signing keys, public-key configuration, encryption keys, or a
 `.env` file. Generate a 32-byte encryption key with
 `openssl rand -base64 32`; keep it stable and backed up, since losing it makes
@@ -43,9 +48,11 @@ from the repository root. Compose fails closed when any required setting is
 missing. The app is available at `http://localhost:8000`.
 
 The sample local user store contains `faculty-501`, `faculty-unused`,
-`student-001`, and `student-002`; token `sub` values must identify an enabled
-user. Associate real users with their courses, labs, and reviewable projects
-in the local store before issuing tokens.
+`student-001`, `student-002`, `faculty-lab`, and `admin-001`; token `sub` values
+must identify an enabled user and token roles must match that user's assigned
+role. Associate real users with their courses, labs, and reviewable projects
+in the local store before issuing tokens. Review submissions contain `scores`;
+the API records `reviewer_role` from the caller's verified token.
 
 Run the functional tests:
 
@@ -59,8 +66,10 @@ in PostgreSQL and persists between process restarts. Each request locks and
 updates the single JSONB state document to avoid lost updates; this keeps the
 functional prototype simple but serializes requests. A production deployment
 with higher throughput should move the data into normalized relational tables.
-Peer-review identities are retained only for ownership checks and are omitted
-from API responses. Review feedback is encrypted with AES-256-GCM at rest.
+Peer-review identities are retained for ownership checks and exposed only to
+the reviewer and admins; faculty readers see anonymous peer reviews. Students
+receive aggregate summaries without per-review grade trends. Review feedback
+is encrypted with AES-256-GCM at rest.
 Rubric changes and deletion are rejected while any project is bound to that
 rubric. API requests are limited to 64 KiB and 600 requests per minute per
 client IP; authenticated requests are logged without tokens or review content.

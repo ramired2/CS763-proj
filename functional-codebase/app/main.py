@@ -4,7 +4,7 @@
 #                   projectPortalDomain which was edited to only have the
 #                   Domain 3 information with 9 test cases. Added a databse compoenent
 #                   using PostgreSQL to store data and security measures were added
-#                   to ensure some data encrypted and actions are only accessible to 
+#                   to ensure some data encrypted and actions are only accessible to
 #                   allowed users.
 #
 # AI Contribution: 99%
@@ -146,9 +146,8 @@ class ScoreInput(InputModel):
     feedback: FeedbackText
 
 
-# create a review w a reviewer role and scores
+# create a review with scores; reviewer role comes from the authenticated token
 class ReviewCreate(InputModel):
-    reviewer_role: ReviewRole
     scores: list[ScoreInput] = Field(min_length=1, max_length=50)
 
 
@@ -223,6 +222,19 @@ def seeded_users() -> dict[str, dict[str, Any]]:
             "user_id": "student-002",
             "role": "student_peer",
             "project_ids": ["project-101", "project-102"],
+        },
+        "admin-001": {
+            "user_id": "admin-001",
+            "role": "admin",
+            "course_ids": [],
+            "lab_ids": [],
+            "project_ids": [],
+        },
+        "faculty-lab": {
+            "user_id": "faculty-lab",
+            "role": "faculty_instructor",
+            "course_ids": [],
+            "lab_ids": ["lab-cybersec"],
         },
     }
 
@@ -299,8 +311,22 @@ def authenticate(request: Request) -> dict[str, Any]:
     user = store_for(request)["users"].get(subject)
     if user is None:
         raise HTTPException(status_code=401, detail="Invalid authentication token")
-    request.state.user = user
-    return user
+
+    token_roles = claims.get("roles")
+    if isinstance(token_roles, str):
+        token_roles = token_roles.split()
+    if (
+        not isinstance(token_roles, list)
+        or len(token_roles) != 1
+        or not isinstance(token_roles[0], str)
+        or token_roles[0] not in {"faculty_instructor", "student_peer", "admin"}
+        or token_roles[0] != user["role"]
+    ):
+        raise HTTPException(status_code=401, detail="Invalid authentication token")
+
+    authenticated_user = {**user, "role": token_roles[0]}
+    request.state.user = authenticated_user
+    return authenticated_user
 
 
 def user_for(request: Request) -> dict[str, Any]:
@@ -310,14 +336,17 @@ def user_for(request: Request) -> dict[str, Any]:
     return user
 
 
-def require_faculty(user: dict[str, Any]) -> None:
-    if user["role"] != "faculty_instructor":
+def require_faculty_or_admin(user: dict[str, Any]) -> None:
+    if user["role"] not in {"faculty_instructor", "admin"}:
         raise HTTPException(
-            status_code=403, detail="Faculty instructor access required"
+            status_code=403,
+            detail="Faculty instructor or administrator access required",
         )
 
 
 def project_is_accessible(user: dict[str, Any], project: dict[str, Any]) -> bool:
+    if user["role"] == "admin":
+        return True
     if user["role"] == "faculty_instructor":
         return (
             project["course_id"] in user["course_ids"]
@@ -329,6 +358,10 @@ def project_is_accessible(user: dict[str, Any], project: dict[str, Any]) -> bool
 def scope_is_accessible(
     store: dict[str, Any], user: dict[str, Any], scope_type: str, scope_id: str
 ) -> bool:
+    if user["role"] == "admin":
+        if scope_type == "project":
+            return scope_id in store["projects"]
+        return scope_id in store[f"{scope_type}s"]
     if scope_type == "project":
         project = store["projects"].get(scope_id)
         return project is not None and project_is_accessible(user, project)
@@ -343,13 +376,21 @@ def require_project_access(user: dict[str, Any], project: dict[str, Any]) -> Non
 def require_rubric_scope_access(
     store: dict[str, Any], user: dict[str, Any], rubric: dict[str, Any]
 ) -> None:
-    require_faculty(user)
+    require_faculty_or_admin(user)
     if not scope_is_accessible(store, user, rubric["scope_type"], rubric["scope_id"]):
         raise HTTPException(status_code=404, detail="Rubric not found")
 
 
-def serialize_review(review: dict[str, Any]) -> dict[str, Any]:
-    serialized = {key: value for key, value in review.items() if key != "reviewer_id"}
+def serialize_review(review: dict[str, Any], viewer: dict[str, Any]) -> dict[str, Any]:
+    serialized = {
+        key: value
+        for key, value in review.items()
+        if key not in {"reviewer_id", "reviewer_sub"}
+    }
+    if review.get("reviewer_sub") == viewer["user_id"] or viewer["role"] == "admin":
+        serialized["reviewer_sub"] = review.get(
+            "reviewer_sub", review.get("reviewer_id")
+        )
     serialized["scores"] = [
         {**score, "feedback": decrypt_feedback(score["feedback"])}
         for score in review["scores"]
@@ -500,7 +541,7 @@ def create_store() -> dict[str, Any]:
                 "review_id": "review-101",
                 "project_id": "project-101",
                 "reviewer_role": "faculty_instructor",
-                "reviewer_id": "faculty-501",
+                "reviewer_sub": "faculty-501",
                 "submitted_at": "2026-10-08T17:00:00Z",
                 "scores": [
                     {
@@ -523,7 +564,7 @@ def create_store() -> dict[str, Any]:
                 "review_id": "review-102",
                 "project_id": "project-101",
                 "reviewer_role": "student_peer",
-                "reviewer_id": "student-001",
+                "reviewer_sub": "student-001",
                 "submitted_at": "2026-10-09T14:30:00Z",
                 "scores": [
                     {
@@ -553,8 +594,12 @@ app.add_middleware(RequestSizeLimitMiddleware)
 
 
 def protect_legacy_feedback(store: dict[str, Any]) -> None:
-    store.setdefault("users", seeded_users())
+    users = store.setdefault("users", {})
+    for user_id, user in seeded_users().items():
+        users.setdefault(user_id, user)
     for review in store["reviews"].values():
+        if "reviewer_sub" not in review and "reviewer_id" in review:
+            review["reviewer_sub"] = review.pop("reviewer_id")
         for score in review["scores"]:
             if not score["feedback"].startswith("enc:v1:"):
                 score["feedback"] = encrypt_feedback(score["feedback"])
@@ -797,7 +842,10 @@ def review_grade(store: dict[str, Any], review: dict[str, Any]) -> float:
 # calc summary/statistics of reviews for a project and role
 #  includes mean scores, grade distribution
 def role_summary(
-    store: dict[str, Any], project_id: str, role: ReviewRole
+    store: dict[str, Any],
+    project_id: str,
+    role: ReviewRole,
+    include_review_trend: bool = True,
 ) -> dict[str, Any]:
     reviews = [
         review
@@ -837,19 +885,21 @@ def role_summary(
             ("F", 0, 60),
         ]
     }
+    statistics = {
+        "review_count": len(reviews),
+        "average_score": fmean(grades) if grades else None,
+        "standard_deviation": pstdev(grades) if len(grades) > 1 else 0.0,
+    }
+    if include_review_trend:
+        statistics["weighted_grade_trend"] = [
+            {
+                "submitted_at": review["submitted_at"],
+                "weighted_grade": review_grade(store, review),
+            }
+            for review in sorted(reviews, key=lambda item: item["submitted_at"])
+        ]
     return {
-        "statistics": {
-            "review_count": len(reviews),
-            "average_score": fmean(grades) if grades else None,
-            "standard_deviation": pstdev(grades) if len(grades) > 1 else 0.0,
-            "weighted_grade_trend": [
-                {
-                    "submitted_at": review["submitted_at"],
-                    "weighted_grade": review_grade(store, review),
-                }
-                for review in sorted(reviews, key=lambda item: item["submitted_at"])
-            ],
-        },
+        "statistics": statistics,
         "mean_scores": {
             "overall_weighted_grade": fmean(grades) if grades else None,
             "criteria": mean_scores,
@@ -873,7 +923,7 @@ def health() -> dict[str, str]:
 def create_rubric(body: RubricCreate, request: Request) -> dict[str, Any]:
     store = store_for(request)
     user = user_for(request)
-    require_faculty(user)
+    require_faculty_or_admin(user)
     if not scope_is_accessible(store, user, body.scope_type, body.scope_id):
         raise HTTPException(status_code=404, detail="Rubric scope not found")
     projects = projects_for_scope(store, body.scope_type, body.scope_id)
@@ -919,7 +969,7 @@ def list_rubrics(
 ) -> list[dict[str, Any]]:
     store = store_for(request)
     user = user_for(request)
-    require_faculty(user)
+    require_faculty_or_admin(user)
     filters = [
         ("project", project_id),
         ("course", course_id),
@@ -1013,15 +1063,19 @@ def delete_rubric(rubric_id: RouteIdentifier, request: Request) -> Response:
 def project_summary(project_id: RouteIdentifier, request: Request) -> dict[str, Any]:
     store = store_for(request)
     user = user_for(request)
-    require_faculty(user)
     project = get_item(store["projects"], project_id, "Project")
     require_project_access(user, project)
     if project["rubric_id"] is None:
         raise HTTPException(status_code=409, detail="Project has no governing rubric")
+    include_review_trend = user["role"] in {"faculty_instructor", "admin"}
     return {
         "project_id": project_id,
-        "faculty_instructor": role_summary(store, project_id, "faculty_instructor"),
-        "student_peer": role_summary(store, project_id, "student_peer"),
+        "faculty_instructor": role_summary(
+            store, project_id, "faculty_instructor", include_review_trend
+        ),
+        "student_peer": role_summary(
+            store, project_id, "student_peer", include_review_trend
+        ),
     }
 
 
@@ -1036,19 +1090,20 @@ def submit_review(
 ) -> dict[str, Any]:
     store = store_for(request)
     user = user_for(request)
+    if user["role"] not in {"faculty_instructor", "student_peer"}:
+        raise HTTPException(
+            status_code=403,
+            detail="Only faculty instructors and student peers may submit reviews",
+        )
     project = get_item(store["projects"], project_id, "Project")
     require_project_access(user, project)
-    if body.reviewer_role != user["role"]:
-        raise HTTPException(
-            status_code=403, detail="Reviewer role does not match account"
-        )
     check_review_scores(store, project_id, body.scores)
     review_id = new_id()
     review = {
         "review_id": review_id,
         "project_id": project_id,
-        "reviewer_role": body.reviewer_role,
-        "reviewer_id": user["user_id"],
+        "reviewer_role": user["role"],
+        "reviewer_sub": user["user_id"],
         "submitted_at": now_utc(),
         "scores": [
             {
@@ -1059,7 +1114,7 @@ def submit_review(
         ],
     }
     store["reviews"][review_id] = review
-    return serialize_review(review)
+    return serialize_review(review, user)
 
 
 # list reviews for project
@@ -1083,8 +1138,8 @@ def list_reviews(
         for review in store["reviews"].values()
         if review["project_id"] == project_id
         and (
-            user["role"] == "faculty_instructor"
-            or review.get("reviewer_id") == user["user_id"]
+            user["role"] in {"faculty_instructor", "admin"}
+            or review.get("reviewer_sub", review.get("reviewer_id")) == user["user_id"]
         )
         and (min_grade is None or review_grade(store, review) >= min_grade)
     ]
@@ -1097,7 +1152,7 @@ def list_reviews(
         ),
         reverse=sort_order == "desc",
     )
-    return [serialize_review(review) for review in sorted_reviews]
+    return [serialize_review(review, user) for review in sorted_reviews]
 
 
 # get review by ID for project
@@ -1116,11 +1171,11 @@ def get_review(
     project = get_item(store["projects"], project_id, "Project")
     require_project_access(user, project)
     if (
-        user["role"] != "faculty_instructor"
-        and review.get("reviewer_id") != user["user_id"]
+        user["role"] not in {"faculty_instructor", "admin"}
+        and review.get("reviewer_sub", review.get("reviewer_id")) != user["user_id"]
     ):
         raise HTTPException(status_code=404, detail="Review not found")
-    return serialize_review(review)
+    return serialize_review(review, user)
 
 
 # update review by ID for project
@@ -1141,7 +1196,7 @@ def update_review(
         raise HTTPException(status_code=404, detail="Review not found for project")
     project = get_item(store["projects"], project_id, "Project")
     require_project_access(user, project)
-    if review.get("reviewer_id") != user["user_id"]:
+    if review.get("reviewer_sub", review.get("reviewer_id")) != user["user_id"]:
         raise HTTPException(
             status_code=403, detail="Only the review owner may modify it"
         )
@@ -1152,7 +1207,7 @@ def update_review(
             {**score.model_dump(), "feedback": encrypt_feedback(score.feedback)}
             for score in scores
         ]
-    return serialize_review(review)
+    return serialize_review(review, user)
 
 
 # delete review by ID for project
@@ -1171,7 +1226,7 @@ def delete_review(
         raise HTTPException(status_code=404, detail="Review not found for project")
     project = get_item(store["projects"], project_id, "Project")
     require_project_access(user, project)
-    if review.get("reviewer_id") != user["user_id"]:
+    if review.get("reviewer_sub", review.get("reviewer_id")) != user["user_id"]:
         raise HTTPException(
             status_code=403, detail="Only the review owner may delete it"
         )
@@ -1192,10 +1247,14 @@ def reports(
 ) -> Response:
     store = store_for(request)
     user = user_for(request)
-    require_faculty(user)
-    if course_id is not None and course_id not in user["course_ids"]:
+    require_faculty_or_admin(user)
+    if (
+        user["role"] != "admin"
+        and course_id is not None
+        and course_id not in user["course_ids"]
+    ):
         raise HTTPException(status_code=404, detail="Course not found")
-    if lab_id is not None and lab_id not in user["lab_ids"]:
+    if user["role"] != "admin" and lab_id is not None and lab_id not in user["lab_ids"]:
         raise HTTPException(status_code=404, detail="Lab not found")
     if project_id is not None:
         project = get_item(store["projects"], project_id, "Project")

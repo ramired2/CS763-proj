@@ -60,17 +60,27 @@ PUBLIC_PEM = (
 def auth_headers(
     user_id: str = "faculty-501",
     *,
+    role: str | None = None,
     algorithm: str = "RS256",
     issuer: str = ISSUER,
     audience: str = AUDIENCE,
     expires_delta: timedelta = timedelta(minutes=5),
 ) -> dict[str, str]:
+    token_role = role or {
+        "faculty-501": "faculty_instructor",
+        "faculty-unused": "faculty_instructor",
+        "student-001": "student_peer",
+        "student-002": "student_peer",
+        "admin-001": "admin",
+        "faculty-lab": "faculty_instructor",
+    }.get(user_id, "student_peer")
     token = jwt.encode(
         {
             "sub": user_id,
             "iss": issuer,
             "aud": audience,
             "exp": datetime.now(UTC) + expires_delta,
+            "roles": [token_role],
         },
         PRIVATE_PEM,
         algorithm=algorithm,
@@ -102,7 +112,9 @@ def test_retrieving_a_submitted_evaluation() -> None:
     reviews = response.json()
     assert {review["review_id"] for review in reviews} == {"review-101", "review-102"}
     assert all(review["scores"] for review in reviews)
-    assert all("reviewer_id" not in review for review in reviews)
+    assert "reviewer_sub" not in next(
+        review for review in reviews if review["review_id"] == "review-102"
+    )
 
 
 # submit an individual evaluation
@@ -110,7 +122,6 @@ def test_submitting_an_individual_evaluation() -> None:
     response = client.post(
         f"{API_PREFIX}/projects/project-101/reviews",
         json={
-            "reviewer_role": "student_peer",
             "scores": [
                 {
                     "criterion_id": "criterion-analysis",
@@ -132,7 +143,7 @@ def test_submitting_an_individual_evaluation() -> None:
     assert review["project_id"] == "project-101"
     assert review["reviewer_role"] == "student_peer"
     assert review["scores"][0]["feedback"] == "Reasoning is clear."
-    assert "reviewer_id" not in review
+    assert review["reviewer_sub"] == "student-001"
     assert app.state.store["reviews"][review["review_id"]]["scores"][0][
         "feedback"
     ].startswith("enc:v1:")
@@ -216,6 +227,222 @@ def test_retrieving_an_aggregated_summary_report_for_a_project() -> None:
         assert sum(summary[role]["grade_distribution"].values()) == 1
 
 
+def test_student_can_read_aggregate_summary_but_not_other_raw_reviews() -> None:
+    headers = auth_headers("student-001")
+    summary = client.get(
+        f"{API_PREFIX}/projects/project-101/summary",
+        headers=headers,
+    )
+    assert summary.status_code == 200
+    assert set(summary.json()) == {
+        "project_id",
+        "faculty_instructor",
+        "student_peer",
+    }
+    assert all(
+        "weighted_grade_trend" not in summary.json()[role]["statistics"]
+        for role in ("faculty_instructor", "student_peer")
+    )
+
+    listed_reviews = client.get(
+        f"{API_PREFIX}/projects/project-101/reviews",
+        headers=headers,
+    )
+    assert listed_reviews.status_code == 200
+    assert [item["review_id"] for item in listed_reviews.json()] == ["review-102"]
+    assert listed_reviews.json()[0]["reviewer_sub"] == "student-001"
+
+    own_review = client.get(
+        f"{API_PREFIX}/projects/project-101/reviews/review-102",
+        headers=headers,
+    )
+    assert own_review.status_code == 200
+    assert own_review.json()["reviewer_sub"] == "student-001"
+
+    other_review = client.get(
+        f"{API_PREFIX}/projects/project-101/reviews/review-101",
+        headers=headers,
+    )
+    assert other_review.status_code == 404
+
+
+def test_review_role_is_taken_from_token_not_request_body() -> None:
+    response = client.post(
+        f"{API_PREFIX}/projects/project-101/reviews",
+        json={
+            "scores": [
+                {
+                    "criterion_id": "criterion-analysis",
+                    "score": 3,
+                    "feedback": "Good work.",
+                },
+                {
+                    "criterion_id": "criterion-design",
+                    "score": 3,
+                    "feedback": "Good work.",
+                },
+            ]
+        },
+        headers=auth_headers("student-001"),
+    )
+    assert response.status_code == 201
+    assert response.json()["reviewer_role"] == "student_peer"
+    assert response.json()["reviewer_sub"] == "student-001"
+
+    spoofed_body = {
+        "reviewer_role": "faculty_instructor",
+        "scores": [
+            {
+                "criterion_id": "criterion-analysis",
+                "score": 3,
+                "feedback": "Good work.",
+            },
+            {
+                "criterion_id": "criterion-design",
+                "score": 3,
+                "feedback": "Good work.",
+            },
+        ],
+    }
+    response = client.post(
+        f"{API_PREFIX}/projects/project-101/reviews",
+        json=spoofed_body,
+        headers=auth_headers("student-001"),
+    )
+    assert response.status_code == 422
+
+    role_mismatch = client.get(
+        f"{API_PREFIX}/projects/project-101/reviews",
+        headers=auth_headers("student-001", role="faculty_instructor"),
+    )
+    assert role_mismatch.status_code == 401
+
+    faculty_review = client.post(
+        f"{API_PREFIX}/projects/project-101/reviews",
+        json={
+            "scores": [
+                {
+                    "criterion_id": "criterion-analysis",
+                    "score": 3,
+                    "feedback": "Faculty feedback.",
+                },
+                {
+                    "criterion_id": "criterion-design",
+                    "score": 3,
+                    "feedback": "Faculty feedback.",
+                },
+            ]
+        },
+        headers=auth_headers("faculty-501"),
+    )
+    assert faculty_review.status_code == 201
+    assert faculty_review.json()["reviewer_role"] == "faculty_instructor"
+
+
+def test_faculty_scopes_and_admin_authorization() -> None:
+    reviews_url = f"{API_PREFIX}/projects/project-101/reviews"
+    faculty_reviews = client.get(reviews_url, headers=auth_headers("faculty-lab"))
+    assert faculty_reviews.status_code == 200
+    assert {review["review_id"] for review in faculty_reviews.json()} == {
+        "review-101",
+        "review-102",
+    }
+    assert "reviewer_sub" not in next(
+        review
+        for review in faculty_reviews.json()
+        if review["review_id"] == "review-102"
+    )
+    faculty_detail = client.get(
+        f"{API_PREFIX}/projects/project-101/reviews/review-102",
+        headers=auth_headers("faculty-lab"),
+    )
+    assert faculty_detail.status_code == 200
+    assert "reviewer_sub" not in faculty_detail.json()
+
+    lab_report = client.get(
+        f"{API_PREFIX}/reports?lab_id=lab-cybersec",
+        headers=auth_headers("faculty-lab"),
+    )
+    assert lab_report.status_code == 200
+    assert {project["project_id"] for project in lab_report.json()["projects"]} == {
+        "project-101",
+        "project-102",
+    }
+    course_report = client.get(
+        f"{API_PREFIX}/reports?course_id=CS501",
+        headers=auth_headers("faculty-501"),
+    )
+    assert course_report.status_code == 200
+    assert {project["project_id"] for project in course_report.json()["projects"]} == {
+        "project-101",
+        "project-102",
+    }
+
+    out_of_scope_reviews = client.get(
+        reviews_url,
+        headers=auth_headers("faculty-unused"),
+    )
+    assert out_of_scope_reviews.status_code == 404
+
+    admin_review = client.get(
+        f"{API_PREFIX}/projects/project-101/reviews/review-102",
+        headers=auth_headers("admin-001"),
+    )
+    assert admin_review.status_code == 200
+    assert admin_review.json()["reviewer_sub"] == "student-001"
+
+    rubric_body = {
+        "name": "Admin rubric",
+        "description": "Created by admin.",
+        "scope_type": "course",
+        "scope_id": "CS502",
+        "criteria": [
+            {
+                "name": "Research",
+                "description": "Research quality.",
+                "weight": 1.0,
+                "max_points": 5,
+            }
+        ],
+    }
+    student_rubric_create = client.post(
+        f"{API_PREFIX}/rubrics",
+        json=rubric_body,
+        headers=auth_headers("student-001"),
+    )
+    assert student_rubric_create.status_code == 403
+    create_rubric = client.post(
+        f"{API_PREFIX}/rubrics",
+        json=rubric_body,
+        headers=auth_headers("admin-001"),
+    )
+    assert create_rubric.status_code == 201
+    rubric_id = create_rubric.json()["rubric_id"]
+    update_rubric = client.put(
+        f"{API_PREFIX}/rubrics/{rubric_id}",
+        json={"name": "Updated by admin"},
+        headers=auth_headers("admin-001"),
+    )
+    assert update_rubric.status_code == 200
+    delete_rubric = client.delete(
+        f"{API_PREFIX}/rubrics/{rubric_id}",
+        headers=auth_headers("admin-001"),
+    )
+    assert delete_rubric.status_code == 204
+
+    student_rubric = client.put(
+        f"{API_PREFIX}/rubrics/rubric-102",
+        json={"name": "Student change"},
+        headers=auth_headers("student-001"),
+    )
+    assert student_rubric.status_code == 403
+    student_rubric_delete = client.delete(
+        f"{API_PREFIX}/rubrics/rubric-102",
+        headers=auth_headers("student-001"),
+    )
+    assert student_rubric_delete.status_code == 403
+
+
 # retrieve a specific review for a project
 def test_retrieving_a_specific_review_for_a_project() -> None:
     response = client.get(
@@ -227,6 +454,7 @@ def test_retrieving_a_specific_review_for_a_project() -> None:
     review = response.json()
     assert review["review_id"] == "review-101"
     assert review["reviewer_role"] == "faculty_instructor"
+    assert review["reviewer_sub"] == "faculty-501"
 
 
 # edit a specific review for a project
@@ -291,6 +519,7 @@ def test_api_requires_valid_asymmetric_jwt_claims() -> None:
             "iss": ISSUER,
             "aud": AUDIENCE,
             "exp": datetime.now(UTC) + timedelta(minutes=5),
+            "roles": ["faculty_instructor"],
         },
         "not-a-public-key-that-is-at-least-32-bytes",
         algorithm="HS256",
@@ -303,6 +532,7 @@ def test_api_requires_valid_asymmetric_jwt_claims() -> None:
             "iss": ISSUER,
             "aud": AUDIENCE,
             "exp": datetime.now(UTC) + timedelta(minutes=5),
+            "roles": ["faculty_instructor"],
         },
         key="",
         algorithm="none",
@@ -317,6 +547,20 @@ def test_api_requires_valid_asymmetric_jwt_claims() -> None:
     )
     response = client.get(url, headers={"Authorization": f"Bearer {missing_exp_token}"})
     assert response.status_code == 401
+    missing_role_token = jwt.encode(
+        {
+            "sub": "faculty-501",
+            "iss": ISSUER,
+            "aud": AUDIENCE,
+            "exp": datetime.now(UTC) + timedelta(minutes=5),
+        },
+        PRIVATE_PEM,
+        algorithm="RS256",
+    )
+    response = client.get(
+        url, headers={"Authorization": f"Bearer {missing_role_token}"}
+    )
+    assert response.status_code == 401
 
 
 def test_es256_tokens_are_supported(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -327,6 +571,7 @@ def test_es256_tokens_are_supported(monkeypatch: pytest.MonkeyPatch) -> None:
             "iss": ISSUER,
             "aud": AUDIENCE,
             "exp": datetime.now(UTC) + timedelta(minutes=5),
+            "roles": ["faculty_instructor"],
         },
         EC_PRIVATE_PEM,
         algorithm="ES256",
@@ -381,7 +626,7 @@ def test_existing_users_roles_and_row_ownership_are_enforced() -> None:
         f"{API_PREFIX}/projects/project-101/summary",
         headers=auth_headers("student-001"),
     )
-    assert response.status_code == 403
+    assert response.status_code == 200
     report_response = client.get(
         f"{API_PREFIX}/reports",
         headers=auth_headers("student-001"),
@@ -389,11 +634,10 @@ def test_existing_users_roles_and_row_ownership_are_enforced() -> None:
     assert report_response.status_code == 403
 
 
-def test_review_role_spoofing_and_invalid_review_ids_are_rejected() -> None:
+def test_invalid_review_ids_are_rejected() -> None:
     response = client.post(
         f"{API_PREFIX}/projects/project-101/reviews",
         json={
-            "reviewer_role": "faculty_instructor",
             "scores": [
                 {
                     "criterion_id": "criterion-analysis",
@@ -409,7 +653,8 @@ def test_review_role_spoofing_and_invalid_review_ids_are_rejected() -> None:
         },
         headers=auth_headers("student-001"),
     )
-    assert response.status_code == 403
+    assert response.status_code == 201
+    assert response.json()["reviewer_role"] == "student_peer"
 
     response = client.get(
         f"{API_PREFIX}/projects/project-101/reviews/does-not-exist",
@@ -453,7 +698,6 @@ def test_rubric_weights_cannot_exceed_one() -> None:
 
 def test_write_endpoints_validate_feedback_and_score_bounds() -> None:
     body = {
-        "reviewer_role": "student_peer",
         "scores": [
             {
                 "criterion_id": "criterion-analysis",
