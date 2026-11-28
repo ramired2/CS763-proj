@@ -18,10 +18,17 @@ from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
-from app.main import API_PREFIX, app, create_store, rate_limit_buckets
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from fastapi.testclient import TestClient
+
+from app.main import (
+    API_PREFIX,
+    app,
+    create_store,
+    load_database_state,
+    rate_limit_buckets,
+)
 
 client = TestClient(app)
 ISSUER = "https://tests.example"
@@ -734,3 +741,58 @@ def test_request_body_size_is_limited() -> None:
         headers=auth_headers(),
     )
     assert response.status_code == 413
+
+
+def test_database_state_queries_use_static_sql_and_bound_values(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    malicious_value = "value'); DROP TABLE users; --"
+    payload = {"users": {}, "reviews": {}, "untrusted": malicious_value}
+    monkeypatch.setattr("app.main.create_store", lambda: payload)
+
+    class FakeCursor:
+        def fetchone(self) -> dict[str, object]:
+            return {"payload": payload}
+
+    class FakeConnection:
+        def __init__(self) -> None:
+            self.executed: list[tuple[object, object]] = []
+
+        def execute(self, query: object, params: object = None) -> FakeCursor:
+            self.executed.append((query, params))
+            return FakeCursor()
+
+        def rollback(self) -> None:
+            pass
+
+        def close(self) -> None:
+            pass
+
+    connection = FakeConnection()
+    monkeypatch.setattr("app.main.connect", lambda *args, **kwargs: connection)
+
+    loaded_connection, _ = load_database_state("postgresql://test")
+
+    assert loaded_connection is connection
+    assert len(connection.executed) == 4
+    assert all(isinstance(query, str) for query, _ in connection.executed)
+    assert all(
+        malicious_value not in query
+        for query, _ in connection.executed
+        if isinstance(query, str)
+    )
+    assert (
+        "CREATE TABLE IF NOT EXISTS evaluation_gateway_state"
+        in connection.executed[0][0]
+    )
+    assert "INSERT INTO evaluation_gateway_state" in connection.executed[2][0]
+    assert "SELECT payload FROM evaluation_gateway_state" in connection.executed[3][0]
+    create_query = connection.executed[0][0]
+    insert_query, insert_params = connection.executed[2]
+    select_query, select_params = connection.executed[3]
+    assert isinstance(create_query, str)
+    assert isinstance(insert_query, str)
+    assert isinstance(select_query, str)
+    assert insert_params[0] == 1
+    assert insert_params[1].obj == payload
+    assert select_params == (1,)

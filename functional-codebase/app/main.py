@@ -50,7 +50,6 @@ from starlette.concurrency import run_in_threadpool
 from starlette.responses import JSONResponse
 
 API_PREFIX = "/api/v1/evaluations"
-STATE_TABLE = "evaluation_gateway_state"
 STATE_LOCK_ID = 7632026
 MAX_REQUEST_BYTES = 64 * 1024
 RATE_LIMIT_REQUESTS = 600
@@ -610,8 +609,8 @@ def load_database_state(database_url: str) -> tuple[Connection, dict[str, Any]]:
     connection = connect(database_url, row_factory=dict_row)
     try:
         connection.execute(
-            f"""
-            CREATE TABLE IF NOT EXISTS {STATE_TABLE} (
+            """
+            CREATE TABLE IF NOT EXISTS evaluation_gateway_state (
                 state_id SMALLINT PRIMARY KEY CHECK (state_id = 1),
                 payload JSONB NOT NULL
             )
@@ -619,15 +618,16 @@ def load_database_state(database_url: str) -> tuple[Connection, dict[str, Any]]:
         )
         connection.execute("SELECT pg_advisory_xact_lock(%s)", (STATE_LOCK_ID,))
         connection.execute(
-            f"""
-            INSERT INTO {STATE_TABLE} (state_id, payload)
-            VALUES (1, %s)
+            """
+            INSERT INTO evaluation_gateway_state (state_id, payload)
+            VALUES (%s, %s)
             ON CONFLICT (state_id) DO NOTHING
             """,
-            (Jsonb(create_store()),),
+            (1, Jsonb(create_store())),
         )
         row = connection.execute(
-            f"SELECT payload FROM {STATE_TABLE} WHERE state_id = 1 FOR UPDATE"
+            "SELECT payload FROM evaluation_gateway_state WHERE state_id = %s FOR UPDATE",
+            (1,),
         ).fetchone()
         if row is None:
             raise RuntimeError("The evaluation state row could not be initialized")
@@ -646,8 +646,8 @@ def finish_database_request(
     try:
         if persist:
             connection.execute(
-                f"UPDATE {STATE_TABLE} SET payload = %s WHERE state_id = 1",
-                (Jsonb(store),),
+                "UPDATE evaluation_gateway_state SET payload = %s WHERE state_id = %s",
+                (Jsonb(store), 1),
             )
             connection.commit()
         else:
