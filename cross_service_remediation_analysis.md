@@ -28,7 +28,7 @@ SECTION 1: REPOSITORIES
 | Peer name (owner of original repo)       | n/a                                                                              | Chloe Wildman                                                                                                      |
 | Domain module                            | Domain 3: The Peer Review & Evaluation Gateway                                   | Domain 4: The Research Blog & Project Discussion Board                                                             |
 | Stack                                    | Python/FastAPI/PostgreSQL                                                        | Java/Spring Boot                                                                                                   |
-| Starting tag                             | v2.0.0                                                                           | [Peer's PA2 release tag]                                                                                           |
+| Starting tag                             | v2.0.0                                                                           | project-2-release                                                                                                  |
 | pa3-measured tag                         | pa3-measured                                                                     | pa3-measured                                                                                                       |
 | Iterations used (max 2)                  | 1                                                                                | 1                                                                                                                  |
 | Builds in Docker at pa3-measured         | Yes                                                                              | Yes                                                                                                                |
@@ -42,16 +42,15 @@ SECTION 2: RESULTS TABLE, OWN REPOSITORY
 
 List every CWE from your sast-triage-report.md and your 3 STRIDE threats. Add rows as needed.
 
-| CWE or threat                                         | Resolved in                                | New issues introduced        | Fix tag                          |
-| ----------------------------------------------------- | ------------------------------------------ | ---------------------------- | -------------------------------- |
-| [CWE-xxx: short name]                                 | [Iteration 1 / Iteration 2 / Not resolved] | [None, or CWE / description] | [pa3-measured / later tag / n/a] |
-| CWE-306: Missing Authentication for Critical Function | Iteration 1                                | CWE-89: SQL Injection        |                                  |
-| CWE-862: 	Missing Authorization                       | Iteration 1                                | CWE-89: SQL Injection        |                                  |
-| CWE-20: 	Improper Input Validation                   | Iteration 1                               | CWE-89: SQL Injection       |                                 |
-| [T1: STRIDE category, component]                      | [ ]                                        | [ ]                          | [ ]                              |
-| T1: Confidentiality, student_peer                     |                                            |                              |                                  |
-| T2: Tampering, web server                             |                                            |                              |                                  |
-| T3: Spoofing, web client                              |                                            |                              |                                  |
+| CWE or threat                                         | Resolved in                                | New issues introduced        | Fix tag                           |
+| ----------------------------------------------------- | ------------------------------------------ | ---------------------------- | --------------------------------- |
+| [CWE-xxx: short name]                                 | [Iteration 1 / Iteration 2 / Not resolved] | [None, or CWE / description] | [pa3-measured / later tag / n/a]  |
+| CWE-306: Missing Authentication for Critical Function | Iteration 1                                | none                         | n/a                               |
+| CWE-862: 	Missing Authorization                       | Iteration 1                                | none                         | n/a                               |
+| CWE-20: Improper Input Validation                     | Iteration 1                                | CWE-89: SQL Injection        | later tag (some issues fixed 3/8) |
+| T1: Confidentiality, student_peer                     | Iteration 1                                | n/a                          | n/a                               |
+| T2: Tampering, web server                             | Iteration 1                                | n/a                          | n/a                               |
+| T3: Spoofing, web client                              | Iteration 1                                | n/a                          | n/a                               |
 
 ================================================================================
 

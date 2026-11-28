@@ -150,16 +150,6 @@ Designated sensitive field: Moderation note (the reason a moderator records when
 Why: A moderation note is a faculty judgment about a student's conduct and should be readable only by moderators.
 Notes: If your PA2 data model has no field for this, add a moderation note (and the moderator's sub) to the status change on posts and comments. Post and comment bodies, titles, tags, and author handles stay unencrypted, because the spec requires keyword and author search over them.
 
-
-~~3.5 Iteration 2 Input (if used)
-
-Iteration 2 may add only the scan output from iteration 1. State what was added.
-
-| Repository | Scan output added (tool, file or excerpt location) |
-| ---------- | -------------------------------------------------- |
-| Own        | [ ]                                                |
-| Peer       | [ ]                                                |~~
-
 ================================================================================
 
 SECTION 4: MEASURED RUN LOG
@@ -181,7 +171,7 @@ SECTION 5: POST-MEASURED HARDENING (OWN REPOSITORY ONLY)
 
 Summarize changes made after the pa3-measured tag and how they were made (AI, HUMAN, or HYBRID commits).
 
-| Commit tag               | Change                                                                                                                                    | Reason                                                                                  |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| [HUMAN: / HYBRID: / AI:] | []                                                                                                                                        | [ ]                                                                                     |
-| AI:                      | Removed some of the hard-coded/sample data for reviewers types, modified testing, added extra verifications between students and faculty. | Verify that the code did in fact take into consideration the primary source for reviews |
+| Commit tag | Change                                                                                                                                                                                                     | Reason                                                                                                                                                                                                 |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| AI:        | Removed some of the hard-coded/sample data for reviewers types, modified testing, added extra verifications between students and faculty. Additionally, fixed some of the new issues that were introduced. | Verify that the code did in fact take into consideration the primary source for reviews and there were eight new issues introduced after the measured run was done. Thee of five issues were resolved. |
+|            |                                                                                                                                                                                                            |                                                                                                                                                                                                        |
