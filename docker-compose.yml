@@ -1,6 +1,7 @@
 # Tool: Copilot Fusion
 #
-# Prompt summary: Create a docker-compose.yml file for a FastAPI application and include postgresql db
+# Prompt summary: Create a docker-compose.yml file for a FastAPI application and include postgresql db.
+#                 Added security measures and JWT authentication.
 #
 # AI Contribution: 100%
 #

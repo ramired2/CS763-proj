@@ -3,9 +3,11 @@
 # Prompt summary:   Create a FastAPI app given the requirements outlined in
 #                   projectPortalDomain which was edited to only have the
 #                   Domain 3 information with 9 test cases. Added a databse compoenent
-#                   using PostgreSQL to store data
+#                   using PostgreSQL to store data and security measures were added
+#                   to ensure some data encrypted and actions are only accessible to 
+#                   allowed users.
 #
-# AI Contribution: 95%
+# AI Contribution: 99%
 #
 # Human Modifications:  Added quick comments describing the purpose of each
 #                       function and class, remove unused json import, and

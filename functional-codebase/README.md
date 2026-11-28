@@ -3,7 +3,7 @@
 ## AI Usage Log
 | AI Contribution % | Summary of prompt |
 | :---------------: | ----------------- |
-|       100%        | Using ProjectPortalDomainServices to create the functional codebase w nine specific test cases and using postgresql |
+|       100%        | Using ProjectPortalDomainServices to create the functional codebase w nine specific test cases and using postgresql. Added security measures requirements. |
 
 This FastAPI implementation follows the Domain 3 functional requirements and
 REST endpoints in the provided `ProjectPortalDomainServices` document. It

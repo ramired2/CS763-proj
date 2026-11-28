@@ -2,9 +2,10 @@
 #
 # Prompt summary:   Create a FastAPI app given the requirements outlined in
 #                   projectPortalDomain which was edited to only have the
-#                   Domain 3 information with 9 test cases
+#                   Domain 3 information with 9 test cases. Security testing was
+#                   added.
 #
-# AI Contribution: 95%
+# AI Contribution: 99%
 #
 # Human Modifications: Added quick comments describing the purpose of each def
 #                       moved import for TestClient bc of lint error
