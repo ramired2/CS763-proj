@@ -114,6 +114,9 @@ For JSON web token cryptographic APIs
 (e.g., required tests, Docker Compose build, PA2 integration tests updated for authentication, file header and commit tag rules)
 
 > Verify that the docker compose still buils and that PA2 integration tests are updated for authentication. 
+Moreover, verify that the primary source [reviews or posts depending on mine or my peers project]
+has the following role-level authorization  
+[list from the service-context document: either domain 3 or 4 depending on whose project]
 
 3.4 Service-Context Section (the only labeled section that changes per repository)
 
