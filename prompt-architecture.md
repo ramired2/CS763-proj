@@ -178,6 +178,7 @@ SECTION 5: POST-MEASURED HARDENING (OWN REPOSITORY ONLY)
 
 Summarize changes made after the pa3-measured tag and how they were made (AI, HUMAN, or HYBRID commits).
 
-| Commit tag               | Change | Reason |
-| ------------------------ | ------ | ------ |
-| [HUMAN: / HYBRID: / AI:] | [ ]    | [ ]    |
+| Commit tag               | Change                                                                                                                                    | Reason                                                                                  |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [HUMAN: / HYBRID: / AI:] | []                                                                                                                                        | [ ]                                                                                     |
+| AI:                      | Removed some of the hard-coded/sample data for reviewers types, modified testing, added extra verifications between students and faculty. | Verify that the code did in fact take into consideration the primary source for reviews |

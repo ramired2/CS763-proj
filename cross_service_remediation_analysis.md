@@ -28,7 +28,7 @@ SECTION 1: REPOSITORIES
 | Peer name (owner of original repo)       | n/a                                                                              | Chloe Wildman                                                                                                      |
 | Domain module                            | Domain 3: The Peer Review & Evaluation Gateway                                   | Domain 4: The Research Blog & Project Discussion Board                                                             |
 | Stack                                    | Python/FastAPI/PostgreSQL                                                        | Java/Spring Boot                                                                                                   |
-| Starting tag                             | [PA2 release tag]                                                                | [Peer's PA2 release tag]                                                                                           |
+| Starting tag                             | v2.0.0                                                                           | [Peer's PA2 release tag]                                                                                           |
 | pa3-measured tag                         | pa3-measured                                                                     | pa3-measured                                                                                                       |
 | Iterations used (max 2)                  | 1                                                                                | 1                                                                                                                  |
 | Builds in Docker at pa3-measured         | Yes                                                                              | Yes                                                                                                                |
@@ -42,25 +42,24 @@ SECTION 2: RESULTS TABLE, OWN REPOSITORY
 
 List every CWE from your sast-triage-report.md and your 3 STRIDE threats. Add rows as needed.
 
-| CWE or threat                    | Resolved in                                | New issues introduced        | Fix tag                          |
-| -------------------------------- | ------------------------------------------ | ---------------------------- | -------------------------------- |
-| [CWE-xxx: short name]            | [Iteration 1 / Iteration 2 / Not resolved] | [None, or CWE / description] | [pa3-measured / later tag / n/a] |
-| [T1: STRIDE category, component] | [ ]                                        | [ ]                          | [ ]                              |
+| CWE or threat                                         | Resolved in                                | New issues introduced        | Fix tag                          |
+| ----------------------------------------------------- | ------------------------------------------ | ---------------------------- | -------------------------------- |
+| [CWE-xxx: short name]                                 | [Iteration 1 / Iteration 2 / Not resolved] | [None, or CWE / description] | [pa3-measured / later tag / n/a] |
+| CWE-306: Missing Authentication for Critical Function | Iteration 1                                | CWE-89: SQL Injection        |                                  |
+| CWE-862: 	Missing Authorization                       | Iteration 1                                | CWE-89: SQL Injection        |                                  |
+| CWE-20: 	Improper Input Validation                   | Iteration 1                               | CWE-89: SQL Injection       |                                 |
+| [T1: STRIDE category, component]                      | [ ]                                        | [ ]                          | [ ]                              |
+| T1: Confidentiality, student_peer                     |                                            |                              |                                  |
+| T2: Tampering, web server                             |                                            |                              |                                  |
+| T3: Spoofing, web client                              |                                            |                              |                                  |
 
 ================================================================================
 
 SECTION 3: RESULTS TABLE, PEER REPOSITORY
 
 ================================================================================
-
-List the CWEs you triaged from your own Semgrep run on the peer's PA2 tag (Semgrep is sufficient) and the threats you targeted through the service-context section. Do not use the peer's security-analysis.md. Add rows as needed. If you do the optional full peer remediation for extra credit, log it separately, not in this table.
-
-| CWE or threat         | Resolved in                                | New issues introduced        | Fix tag              |
-| --------------------- | ------------------------------------------ | ---------------------------- | -------------------- |
-| [CWE-xxx: short name] | [Iteration 1 / Iteration 2 / Not resolved] | [None, or CWE / description] | [pa3-measured / n/a] |
-
 Semgrep identified 0 Findings (0 Blocked).
-[include ss]
+![screenshot of semgrep results for chloe's project w my specifications](./pa3_supporting/chloe_semgrep.png)
 
 ================================================================================
 
