@@ -4,6 +4,15 @@ This appendix records the user prompts and assistant explanations from this
 session, with representative commands and code snippets. Generated credentials,
 private keys, and bearer tokens are intentionally not included.
 
+================================================================================
+
+AI DELIVERABLE METADATA BLOCK
+
+================================================================================
+
+Conceptual AI Contribution to this document: 100%
+Summary of design-aid prompts: Take all the prompts I asked and put the explanations/code spinets in appendix.md.
+
 ## Prompt 1 — Implement security requirements
 
 **Prompt**
