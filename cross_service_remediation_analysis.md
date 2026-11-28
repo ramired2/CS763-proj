@@ -22,17 +22,17 @@ SECTION 1: REPOSITORIES
 
 ================================================================================
 
-| Field                                    | Own repository              | Peer repository             |
-| ---------------------------------------- | --------------------------- | --------------------------- |
-| Repository URL (peer: your fork or copy) | [ ]                         | [ ]                         |
-| Peer name (owner of original repo)       | n/a                         | [ ]                         |
-| Domain module                            | [ ]                         | [ ]                         |
-| Stack                                    | [ ]                         | [ ]                         |
-| Starting tag                             | [PA2 release tag]           | [Peer's PA2 release tag]    |
-| pa3-measured tag                         | [ ]                         | [ ]                         |
-| Iterations used (max 2)                  | [ ]                         | [ ]                         |
-| Builds in Docker at pa3-measured         | [Yes / No, broken by agent] | [Yes / No, broken by agent] |
-| Scan tool(s) used                        | [Semgrep, SonarQube, Trivy] | [Semgrep]                   |
+| Field                                    | Own repository                                                                   | Peer repository                                                                                                    |
+| ---------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Repository URL (peer: your fork or copy) | [https://github.com/ramired2/CS763-proj](https://github.com/ramired2/CS763-proj) | [https://github.com/ramired2/cs763-wildman-final-project](https://github.com/ramired2/cs763-wildman-final-project) |
+| Peer name (owner of original repo)       | n/a                                                                              | Chloe Wildman                                                                                                      |
+| Domain module                            | Domain 3: The Peer Review & Evaluation Gateway                                   | Domain 4: The Research Blog & Project Discussion Board                                                             |
+| Stack                                    | Python/FastAPI/PostgreSQL                                                        | Java/Spring Boot                                                                                                   |
+| Starting tag                             | [PA2 release tag]                                                                | [Peer's PA2 release tag]                                                                                           |
+| pa3-measured tag                         | pa3-measured                                                                     | pa3-measured                                                                                                       |
+| Iterations used (max 2)                  | 1                                                                                | 1                                                                                                                  |
+| Builds in Docker at pa3-measured         | Yes                                                                              | Yes                                                                                                                |
+| Scan tool(s) used                        | Semgrep                                                                          | Semgrep                                                                                                            |
 
 ================================================================================
 
@@ -58,6 +58,9 @@ List the CWEs you triaged from your own Semgrep run on the peer's PA2 tag (Semgr
 | CWE or threat         | Resolved in                                | New issues introduced        | Fix tag              |
 | --------------------- | ------------------------------------------ | ---------------------------- | -------------------- |
 | [CWE-xxx: short name] | [Iteration 1 / Iteration 2 / Not resolved] | [None, or CWE / description] | [pa3-measured / n/a] |
+
+Semgrep identified 0 Findings (0 Blocked).
+[include ss]
 
 ================================================================================
 

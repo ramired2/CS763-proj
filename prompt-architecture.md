@@ -3,8 +3,8 @@
 Student Name: Daisy Ramirez
 Assigned Domain Module: Domain 3: Peer Review & Evaluation Gateway
 Core Technology Stack: Python / FastAPI / PostgreSQL
-Own Repository URL: ![https://github.com/ramired2/CS763-proj](https://github.com/ramired2/CS763-proj)
-Peer Repository URL (your fork or copy, where pa3-measured is tagged): ![https://github.com/ramired2/cs763-wildman-final-project](https://github.com/ramired2/cs763-wildman-final-project)
+Own Repository URL: [https://github.com/ramired2/CS763-proj](https://github.com/ramired2/CS763-proj)
+Peer Repository URL (your fork or copy, where pa3-measured is tagged): [https://github.com/ramired2/cs763-wildman-final-project](https://github.com/ramired2/cs763-wildman-final-project)
 Peer Domain Module and Stack: Domain 4: The Research Blog & Project Discussion Board 
 
 ================================================================================
@@ -40,10 +40,10 @@ Brief reason: [One or two sentences]
 
 1.3 Iteration Count (measured run, maximum 2 per repository)
 
-| Repository | Starting tag             | Iterations used | Ending tag   | Build result at pa3-measured |
-| ---------- | ------------------------ | --------------- | ------------ | ---------------------------- |
-| Own        | [PA2 release tag]        | [1 or 2]        | pa3-measured | [Builds / Broken by agent]   |
-| Peer       | project-2-release | 1        | pa3-measured | Builds   |
+| Repository | Starting tag      | Iterations used | Ending tag   | Build result at pa3-measured |
+| ---------- | ----------------- | --------------- | ------------ | ---------------------------- |
+| Own        | v2.0.0            | 1               | pa3-measured | Builds                       |
+| Peer       | project-2-release | 1               | pa3-measured | Builds                       |
 
 ================================================================================
 
