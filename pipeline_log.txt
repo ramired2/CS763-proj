@@ -1,0 +1,1167 @@
+﻿2026-11-29T02:53:50.5219019Z Current runner version: '2.338.2'
+2026-11-29T02:53:50.5249357Z ##[group]Runner Image Provisioner
+2026-11-29T02:53:50.5250237Z Hosted Compute Agent
+2026-11-29T02:53:50.5250897Z Version: 20261111.635
+2026-11-29T02:53:50.5251597Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T02:53:50.5252364Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T02:53:50.5253517Z Worker ID: {87790e6e-5f62-499c-a668-7f2bfaa75278}
+2026-11-29T02:53:50.5254276Z Region: eastus
+2026-11-29T02:53:50.5254900Z Cloud: Azure
+2026-11-29T02:53:50.5255488Z ##[endgroup]
+2026-11-29T02:53:50.5257478Z ##[group]Operating System
+2026-11-29T02:53:50.5258272Z Ubuntu
+2026-11-29T02:53:50.5258818Z 26.04.1
+2026-11-29T02:53:50.5259408Z LTS
+2026-11-29T02:53:50.5259966Z ##[endgroup]
+2026-11-29T02:53:50.5260568Z ##[group]Runner Image
+2026-11-29T02:53:50.5261203Z Image: ubuntu-26.04
+2026-11-29T02:53:50.5261826Z Version: 20261122.9.1
+2026-11-29T02:53:50.5263523Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T02:53:50.5265162Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T02:53:50.5266126Z ##[endgroup]
+2026-11-29T02:53:50.5267278Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T02:53:50.5269681Z Contents: read
+2026-11-29T02:53:50.5270439Z Metadata: read
+2026-11-29T02:53:50.5271012Z ##[endgroup]
+2026-11-29T02:53:50.5273491Z Secret source: Actions
+2026-11-29T02:53:50.5274662Z Cache mode: write
+2026-11-29T02:53:50.5275731Z Prepare workflow directory
+2026-11-29T02:53:50.5616941Z Prepare all required actions
+2026-11-29T02:53:50.5665807Z Getting action download info
+2026-11-29T02:53:50.7495943Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-11-29T02:53:50.8655722Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-29T02:53:50.9236530Z Download action repository 'SonarSource/sonarqube-scan-action@v8.4.1' (SHA:e805d875275f728fac1885b413934be6d7c63f65)
+2026-11-29T02:53:51.1523321Z Complete job name: Tests and security checks
+2026-11-29T02:53:51.2490389Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-11-29T02:53:51.2491517Z with:
+2026-11-29T02:53:51.2491961Z   fetch-depth: 0
+2026-11-29T02:53:51.2492436Z   repository: ramired2/CS763-proj
+2026-11-29T02:53:51.2496383Z   token: ***
+2026-11-29T02:53:51.2496838Z   ssh-strict: true
+2026-11-29T02:53:51.2497303Z   ssh-user: git
+2026-11-29T02:53:51.2497759Z   persist-credentials: true
+2026-11-29T02:53:51.2498261Z   clean: true
+2026-11-29T02:53:51.2498720Z   sparse-checkout-cone-mode: true
+2026-11-29T02:53:51.2499258Z   fetch-tags: false
+2026-11-29T02:53:51.2499715Z   show-progress: true
+2026-11-29T02:53:51.2500170Z   lfs: false
+2026-11-29T02:53:51.2500602Z   submodules: false
+2026-11-29T02:53:51.2501069Z   set-safe-directory: true
+2026-11-29T02:53:51.2501813Z ##[endgroup]
+2026-11-29T02:53:51.5953288Z Syncing repository: ramired2/CS763-proj
+2026-11-29T02:53:51.5956710Z ##[group]Getting Git version info
+2026-11-29T02:53:51.5958402Z Working directory is '/home/runner/work/CS763-proj/CS763-proj'
+2026-11-29T02:53:51.5960510Z [command]/usr/bin/git version
+2026-11-29T02:53:51.5961784Z git version 2.56.1
+2026-11-29T02:53:51.6020445Z ##[endgroup]
+2026-11-29T02:53:51.6043054Z Temporarily overriding HOME='/home/runner/work/_temp/f975e687-2eff-4150-a421-54fb3e476fac' before making global git config changes
+2026-11-29T02:53:51.6050834Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T02:53:51.6084738Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CS763-proj/CS763-proj
+2026-11-29T02:53:51.6174047Z Deleting the contents of '/home/runner/work/CS763-proj/CS763-proj'
+2026-11-29T02:53:51.6180282Z ##[group]Initializing the repository
+2026-11-29T02:53:51.6188777Z [command]/usr/bin/git init /home/runner/work/CS763-proj/CS763-proj
+2026-11-29T02:53:51.6348640Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T02:53:51.6350803Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T02:53:51.6352737Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T02:53:51.6354403Z hint: call:
+2026-11-29T02:53:51.6355145Z hint:
+2026-11-29T02:53:51.6356146Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T02:53:51.6357423Z hint:
+2026-11-29T02:53:51.6358503Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T02:53:51.6360293Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T02:53:51.6361793Z hint:
+2026-11-29T02:53:51.6362588Z hint: 	git branch -m <name>
+2026-11-29T02:53:51.6363800Z hint:
+2026-11-29T02:53:51.6365080Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T02:53:51.6367018Z Initialized empty Git repository in /home/runner/work/CS763-proj/CS763-proj/.git/
+2026-11-29T02:53:51.6375604Z [command]/usr/bin/git remote add origin https://github.com/ramired2/CS763-proj
+2026-11-29T02:53:51.6447679Z ##[endgroup]
+2026-11-29T02:53:51.6449802Z ##[group]Disabling automatic garbage collection
+2026-11-29T02:53:51.6452709Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T02:53:51.6496159Z ##[endgroup]
+2026-11-29T02:53:51.6497418Z ##[group]Setting up auth
+2026-11-29T02:53:51.6503882Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T02:53:51.6556099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T02:53:51.7089916Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T02:53:51.7127351Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T02:53:51.7428691Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T02:53:51.7474365Z ##[endgroup]
+2026-11-29T02:53:51.7476134Z ##[group]Fetching the repository
+2026-11-29T02:53:51.7485651Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-29T02:53:52.0061559Z From https://github.com/ramired2/CS763-proj
+2026-11-29T02:53:52.0063051Z  * [new branch]      main         -> origin/main
+2026-11-29T02:53:52.0064134Z  * [new tag]         pa3-fixed    -> pa3-fixed
+2026-11-29T02:53:52.0065512Z  * [new tag]         pa3-measured -> pa3-measured
+2026-11-29T02:53:52.0066727Z  * [new tag]         v1.0.0       -> v1.0.0
+2026-11-29T02:53:52.0067645Z  * [new tag]         v2.0.0       -> v2.0.0
+2026-11-29T02:53:52.0075321Z [command]/usr/bin/git branch --list --remote origin/main
+2026-11-29T02:53:52.0103513Z   origin/main
+2026-11-29T02:53:52.0115152Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-11-29T02:53:52.0140247Z 6b92bfe5be9669c53592595e1e655a1e103f2845
+2026-11-29T02:53:52.0147737Z ##[endgroup]
+2026-11-29T02:53:52.0150147Z ##[group]Determining the checkout info
+2026-11-29T02:53:52.0153339Z ##[endgroup]
+2026-11-29T02:53:52.0155158Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T02:53:52.0215229Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T02:53:52.0250418Z ##[group]Checking out the ref
+2026-11-29T02:53:52.0254130Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-29T02:53:52.0374249Z Switched to a new branch 'main'
+2026-11-29T02:53:52.0380438Z branch 'main' set up to track 'origin/main'.
+2026-11-29T02:53:52.0389983Z ##[endgroup]
+2026-11-29T02:53:52.0447447Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T02:53:52.0466870Z 6b92bfe5be9669c53592595e1e655a1e103f2845
+2026-11-29T02:53:52.0964905Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-11-29T02:53:52.0966821Z with:
+2026-11-29T02:53:52.0967753Z   python-version: 3.12
+2026-11-29T02:53:52.0968784Z   cache: pip
+2026-11-29T02:53:52.0970090Z   cache-dependency-path: functional-codebase/requirements*.txt
+2026-11-29T02:53:52.0971751Z   check-latest: false
+2026-11-29T02:53:52.0982186Z   token: ***
+2026-11-29T02:53:52.0983439Z   update-environment: true
+2026-11-29T02:53:52.0984603Z   allow-prereleases: false
+2026-11-29T02:53:52.0985718Z   freethreaded: false
+2026-11-29T02:53:52.0986720Z ##[endgroup]
+2026-11-29T02:53:52.2467898Z ##[group]Installed versions
+2026-11-29T02:53:52.2578186Z (node:2403) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T02:53:52.2581454Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T02:53:52.2583643Z Successfully set up CPython (3.12.16)
+2026-11-29T02:53:52.2585831Z ##[endgroup]
+2026-11-29T02:53:52.3143772Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+2026-11-29T02:53:52.6185010Z /home/runner/.cache/pip
+2026-11-29T02:53:52.7138858Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-a7bc60b9291f1d8c4c46c63437cd1786abdf0b473350970687b98a19b79f2998
+2026-11-29T02:53:52.7248290Z (node:2403) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T02:53:53.3484444Z Received 119844284 of 119844284 (100.0%), 197.1 MBs/sec
+2026-11-29T02:53:53.3485312Z Cache Size: ~114 MB (119844284 B)
+2026-11-29T02:53:53.3561473Z [command]/usr/bin/tar -xf /home/runner/work/_temp/61786b69-3a35-4f56-aee3-53bf1cbe5376/cache.tzst -P -C /home/runner/work/CS763-proj/CS763-proj --use-compress-program unzstd
+2026-11-29T02:53:53.6135512Z Cache restored successfully
+2026-11-29T02:53:53.6191503Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-a7bc60b9291f1d8c4c46c63437cd1786abdf0b473350970687b98a19b79f2998
+2026-11-29T02:53:53.6416981Z ##[group]Run cd functional-codebase && python -m pip install --upgrade pip
+2026-11-29T02:53:53.6417666Z [36;1mcd functional-codebase && python -m pip install --upgrade pip[0m
+2026-11-29T02:53:53.6418174Z [36;1mpython -m pip install -r requirements-dev.txt[0m
+2026-11-29T02:53:53.6418566Z [36;1mpython -m pip install httpx pytest[0m
+2026-11-29T02:53:53.6459120Z shell: /usr/bin/bash -e {0}
+2026-11-29T02:53:53.6459415Z env:
+2026-11-29T02:53:53.6459726Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:53:53.6460246Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T02:53:53.6460743Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:53:53.6461165Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:53:53.6461615Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:53:53.6462047Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T02:53:53.6462437Z ##[endgroup]
+2026-11-29T02:53:54.1994007Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (26.3)
+2026-11-29T02:53:54.9346577Z Collecting fastapi<1.0,>=0.115 (from -r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:54.9362232Z   Using cached fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:54.9916384Z Collecting PyJWT<3.0,>=2.10 (from PyJWT[crypto]<3.0,>=2.10->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 2))
+2026-11-29T02:53:54.9929949Z   Using cached pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+2026-11-29T02:53:55.2133796Z Collecting cryptography<46,>=44 (from -r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 3))
+2026-11-29T02:53:55.2148323Z   Using cached cryptography-45.0.7-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (5.7 kB)
+2026-11-29T02:53:55.2690734Z Collecting psycopg<4.0,>=3.2 (from psycopg[binary]<4.0,>=3.2->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 4))
+2026-11-29T02:53:55.2703540Z   Using cached psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+2026-11-29T02:53:55.3629664Z Collecting uvicorn<1.0,>=0.34 (from uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:53:55.4509205Z   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+2026-11-29T02:53:55.5053977Z Collecting httpx<1.0,>=0.28 (from -r requirements-dev.txt (line 2))
+2026-11-29T02:53:55.5070862Z   Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-11-29T02:53:55.5653603Z Collecting pytest<10.0,>=9.0.3 (from -r requirements-dev.txt (line 3))
+2026-11-29T02:53:55.5666903Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-11-29T02:53:55.9258499Z Collecting ruff<1.0,>=0.11 (from -r requirements-dev.txt (line 4))
+2026-11-29T02:53:55.9272990Z   Using cached ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-11-29T02:53:56.0561127Z Collecting semgrep<2.0,>=1.100 (from -r requirements-dev.txt (line 5))
+2026-11-29T02:53:56.0578074Z   Using cached semgrep-1.187.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:56.1144341Z Collecting starlette>=1.6.0 (from fastapi<1.0,>=0.115->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:56.1156103Z   Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-29T02:53:56.1659934Z Collecting anyio>=4.1.0 (from fastapi<1.0,>=0.115->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:56.1671246Z   Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-11-29T02:53:56.3115756Z Collecting pydantic>=2.9.0 (from fastapi<1.0,>=0.115->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:56.3127723Z   Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-11-29T02:53:56.3660804Z Collecting typing-extensions>=4.8.0 (from fastapi<1.0,>=0.115->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:56.3671980Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-29T02:53:56.4100570Z Collecting typing-inspection>=0.4.2 (from fastapi<1.0,>=0.115->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:56.4111640Z   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:53:56.4558521Z Collecting annotated-doc>=0.0.2 (from fastapi<1.0,>=0.115->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:56.4572614Z   Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-11-29T02:53:56.5078544Z Collecting opentelemetry-api>=1.44.0 (from fastapi<1.0,>=0.115->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:56.5090281Z   Using cached opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+2026-11-29T02:53:56.6409256Z Collecting cffi>=1.14 (from cryptography<46,>=44->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 3))
+2026-11-29T02:53:56.6422788Z   Using cached cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-11-29T02:53:56.6939562Z Collecting click>=7.0 (from uvicorn<1.0,>=0.34->uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:53:56.6952081Z   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:53:56.7392553Z Collecting h11>=0.8 (from uvicorn<1.0,>=0.34->uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:53:56.7404787Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-11-29T02:53:56.7922691Z Collecting certifi (from httpx<1.0,>=0.28->-r requirements-dev.txt (line 2))
+2026-11-29T02:53:56.7935745Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-11-29T02:53:56.8414322Z Collecting httpcore==1.* (from httpx<1.0,>=0.28->-r requirements-dev.txt (line 2))
+2026-11-29T02:53:56.8426950Z   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-11-29T02:53:56.8913492Z Collecting idna (from httpx<1.0,>=0.28->-r requirements-dev.txt (line 2))
+2026-11-29T02:53:56.8926079Z   Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:53:56.9378275Z Collecting iniconfig>=2 (from pytest<10.0,>=9.0.3->-r requirements-dev.txt (line 3))
+2026-11-29T02:53:56.9390551Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-11-29T02:53:56.9870256Z Collecting packaging>=24 (from pytest<10.0,>=9.0.3->-r requirements-dev.txt (line 3))
+2026-11-29T02:53:56.9883904Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-29T02:53:57.0346081Z Collecting pluggy<2,>=1.6 (from pytest<10.0,>=9.0.3->-r requirements-dev.txt (line 3))
+2026-11-29T02:53:57.0358576Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-11-29T02:53:57.0854282Z Collecting pygments>=2.15 (from pytest<10.0,>=9.0.3->-r requirements-dev.txt (line 3))
+2026-11-29T02:53:57.0866771Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-29T02:53:57.1339797Z Collecting attrs>=21.3 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.1352432Z   Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-11-29T02:53:57.1826585Z Collecting boltons~=21.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.1839012Z   Using cached boltons-21.0.0-py2.py3-none-any.whl.metadata (1.5 kB)
+2026-11-29T02:53:57.2312623Z Collecting click-option-group~=0.5 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.2324462Z   Using cached click_option_group-0.5.10-py3-none-any.whl.metadata (5.9 kB)
+2026-11-29T02:53:57.2357584Z Collecting click>=7.0 (from uvicorn<1.0,>=0.34->uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:53:57.2368805Z   Using cached click-8.4.2-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:53:57.2828085Z Collecting colorama~=0.4.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.2840669Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-11-29T02:53:57.3315409Z Collecting exceptiongroup~=1.2.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.3329259Z   Using cached exceptiongroup-1.2.2-py3-none-any.whl.metadata (6.6 kB)
+2026-11-29T02:53:57.3788901Z Collecting glom>=23.3 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.3801610Z   Using cached glom-25.12.0-py3-none-any.whl.metadata (5.2 kB)
+2026-11-29T02:53:57.4324585Z Collecting jsonschema~=4.25.1 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.4336623Z   Using cached jsonschema-4.25.1-py3-none-any.whl.metadata (7.6 kB)
+2026-11-29T02:53:57.4852648Z Collecting mcp==1.29.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.4865924Z   Using cached mcp-1.29.0-py3-none-any.whl.metadata (9.3 kB)
+2026-11-29T02:53:57.4906745Z Collecting semgrep<2.0,>=1.100 (from -r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.4920145Z   Using cached semgrep-1.186.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.4954686Z INFO: pip is looking at multiple versions of semgrep to determine which version is compatible with other requirements. This could take a while.
+2026-11-29T02:53:57.4970966Z   Using cached semgrep-1.185.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5023777Z   Using cached semgrep-1.184.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5080597Z   Using cached semgrep-1.183.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5127581Z   Using cached semgrep-1.182.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5174351Z   Using cached semgrep-1.182.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5219476Z   Using cached semgrep-1.181.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5262079Z INFO: pip is still looking at multiple versions of semgrep to determine which version is compatible with other requirements. This could take a while.
+2026-11-29T02:53:57.5278042Z   Using cached semgrep-1.181.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5323674Z   Using cached semgrep-1.180.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5368919Z   Using cached semgrep-1.179.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5413905Z   Using cached semgrep-1.178.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5459598Z   Using cached semgrep-1.177.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5493950Z INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+2026-11-29T02:53:57.5510127Z   Using cached semgrep-1.176.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5555702Z   Using cached semgrep-1.176.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5600648Z   Using cached semgrep-1.175.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5646263Z   Using cached semgrep-1.175.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5691888Z   Using cached semgrep-1.174.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5738245Z   Using cached semgrep-1.173.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5783398Z   Using cached semgrep-1.172.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5822673Z Collecting mcp==1.23.3 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.5837562Z   Using cached mcp-1.23.3-py3-none-any.whl.metadata (89 kB)
+2026-11-29T02:53:57.5906724Z Collecting semgrep<2.0,>=1.100 (from -r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.5919221Z   Using cached semgrep-1.171.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.5965642Z   Using cached semgrep-1.170.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6002071Z Collecting click>=7.0 (from uvicorn<1.0,>=0.34->uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:53:57.6013820Z   Using cached click-8.1.8-py3-none-any.whl.metadata (2.3 kB)
+2026-11-29T02:53:57.6037214Z Collecting semgrep<2.0,>=1.100 (from -r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.6049717Z   Using cached semgrep-1.170.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6095379Z   Using cached semgrep-1.169.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6140596Z   Using cached semgrep-1.168.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6187093Z   Using cached semgrep-1.167.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6233043Z   Using cached semgrep-1.166.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6278459Z   Using cached semgrep-1.165.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6324428Z   Using cached semgrep-1.164.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6372695Z   Using cached semgrep-1.163.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_35_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6421469Z   Using cached semgrep-1.162.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_35_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6469966Z   Using cached semgrep-1.161.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_35_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6519986Z   Using cached semgrep-1.160.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_35_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6567948Z   Using cached semgrep-1.159.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_35_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6616342Z   Using cached semgrep-1.158.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_35_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6665519Z   Using cached semgrep-1.157.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux2014_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6713459Z   Using cached semgrep-1.156.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux2014_x86_64.whl.metadata (22 kB)
+2026-11-29T02:53:57.6762042Z   Using cached semgrep-1.155.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.6810166Z   Using cached semgrep-1.154.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.6858411Z   Using cached semgrep-1.153.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.6908700Z   Using cached semgrep-1.153.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.6956976Z   Using cached semgrep-1.152.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.7005072Z   Using cached semgrep-1.151.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.7054035Z   Using cached semgrep-1.150.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.2 kB)
+2026-11-29T02:53:57.7085692Z Collecting glom~=22.1 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.7099649Z   Using cached glom-22.1.0-py2.py3-none-any.whl.metadata (4.9 kB)
+2026-11-29T02:53:57.7124259Z Collecting semgrep<2.0,>=1.100 (from -r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.7137556Z   Using cached semgrep-1.149.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7178086Z   Using cached semgrep-1.148.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7218361Z   Using cached semgrep-1.147.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7258535Z   Using cached semgrep-1.146.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7299394Z   Using cached semgrep-1.145.2-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7333236Z Collecting mcp==1.16.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.7346106Z   Using cached mcp-1.16.0-py3-none-any.whl.metadata (80 kB)
+2026-11-29T02:53:57.7413755Z Collecting semgrep<2.0,>=1.100 (from -r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.7427649Z   Using cached semgrep-1.145.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7468570Z   Using cached semgrep-1.145.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7509610Z   Using cached semgrep-1.144.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7554623Z   Using cached semgrep-1.144.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7595059Z   Using cached semgrep-1.143.3-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7635876Z   Using cached semgrep-1.143.2-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7676519Z   Using cached semgrep-1.143.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7717429Z   Using cached semgrep-1.143.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+2026-11-29T02:53:57.7758380Z   Using cached semgrep-1.142.3-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+2026-11-29T02:53:57.7797936Z   Using cached semgrep-1.142.2-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+2026-11-29T02:53:57.7837701Z   Using cached semgrep-1.142.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+2026-11-29T02:53:57.7877512Z   Using cached semgrep-1.142.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+2026-11-29T02:53:57.7917177Z   Using cached semgrep-1.141.1-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+2026-11-29T02:53:57.7963799Z   Using cached semgrep-1.141.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+2026-11-29T02:53:57.8003084Z   Using cached semgrep-1.140.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+2026-11-29T02:53:57.8461803Z Collecting defusedxml~=0.7.1 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.8475777Z   Using cached defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+2026-11-29T02:53:57.8515619Z Collecting semgrep<2.0,>=1.100 (from -r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.8528371Z   Using cached semgrep-1.139.0-cp310.cp311.cp312.cp313.py310.py311.py312.py313-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+2026-11-29T02:53:57.8561083Z Collecting mcp==1.12.2 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.8573366Z   Using cached mcp-1.12.2-py3-none-any.whl.metadata (60 kB)
+2026-11-29T02:53:57.8632616Z Collecting jsonschema~=4.20.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.8645710Z   Using cached jsonschema-4.20.0-py3-none-any.whl.metadata (8.1 kB)
+2026-11-29T02:53:57.8675098Z Collecting semgrep<2.0,>=1.100 (from -r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.8687914Z   Using cached semgrep-1.138.0-cp310.cp311.cp312.cp313.py310.py311.py312.py313-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (2.0 kB)
+2026-11-29T02:53:57.8726337Z   Using cached semgrep-1.137.1-cp310.cp311.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.9 kB)
+2026-11-29T02:53:57.8764202Z   Using cached semgrep-1.137.0-cp310.cp311.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.9 kB)
+2026-11-29T02:53:57.8802113Z   Using cached semgrep-1.136.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.8854042Z Collecting jsonschema~=4.6 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.8866233Z   Using cached jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+2026-11-29T02:53:57.8895808Z Collecting semgrep<2.0,>=1.100 (from -r requirements-dev.txt (line 5))
+2026-11-29T02:53:57.8908668Z   Using cached semgrep-1.135.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.8946118Z   Using cached semgrep-1.134.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.8983224Z   Using cached semgrep-1.133.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9020677Z   Using cached semgrep-1.132.1-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9057219Z   Using cached semgrep-1.132.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9097591Z   Using cached semgrep-1.131.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9134545Z   Using cached semgrep-1.130.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9172982Z   Using cached semgrep-1.128.1-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9209959Z   Using cached semgrep-1.128.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9247399Z   Using cached semgrep-1.127.1-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9285088Z   Using cached semgrep-1.127.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9321930Z   Using cached semgrep-1.126.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9358966Z   Using cached semgrep-1.125.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9395535Z   Using cached semgrep-1.124.1-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9432281Z   Using cached semgrep-1.124.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9469853Z   Using cached semgrep-1.123.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9508247Z   Using cached semgrep-1.122.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9546599Z   Using cached semgrep-1.121.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9599970Z   Using cached semgrep-1.120.1-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9639703Z   Using cached semgrep-1.120.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9678107Z   Using cached semgrep-1.119.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (1.8 kB)
+2026-11-29T02:53:57.9717390Z   Using cached semgrep-1.118.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.9764257Z   Using cached semgrep-1.117.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.9812060Z   Using cached semgrep-1.116.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.9860666Z   Using cached semgrep-1.114.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.9907302Z   Using cached semgrep-1.113.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:57.9955068Z   Using cached semgrep-1.112.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:58.0001851Z   Using cached semgrep-1.111.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:58.0053449Z   Using cached semgrep-1.110.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:58.0102713Z   Using cached semgrep-1.109.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:58.0150733Z   Using cached semgrep-1.108.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:58.0198962Z   Using cached semgrep-1.107.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:58.0246296Z   Using cached semgrep-1.106.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+2026-11-29T02:53:58.0293810Z   Using cached semgrep-1.104.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-11-29T02:53:58.0341899Z   Using cached semgrep-1.103.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-11-29T02:53:58.0389377Z   Using cached semgrep-1.102.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-11-29T02:53:58.0436272Z   Using cached semgrep-1.101.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-11-29T02:53:58.0482398Z   Using cached semgrep-1.100.0-cp39.cp310.cp311.py39.py310.py311-none-musllinux_1_0_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-11-29T02:53:58.0535871Z Collecting fastapi<1.0,>=0.115 (from -r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:58.0548304Z   Using cached fastapi-0.164.0-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:58.0612575Z Collecting opentelemetry-api~=1.37.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.0625304Z   Using cached opentelemetry_api-1.37.0-py3-none-any.whl.metadata (1.5 kB)
+2026-11-29T02:53:58.1145229Z Collecting opentelemetry-sdk~=1.37.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.1159608Z   Using cached opentelemetry_sdk-1.37.0-py3-none-any.whl.metadata (1.5 kB)
+2026-11-29T02:53:58.1657298Z Collecting opentelemetry-exporter-otlp-proto-http~=1.37.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.1670922Z   Using cached opentelemetry_exporter_otlp_proto_http-1.37.0-py3-none-any.whl.metadata (2.3 kB)
+2026-11-29T02:53:58.2189873Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.2202431Z   Using cached opentelemetry_instrumentation_requests-0.66b2-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:53:58.2684164Z Collecting opentelemetry-instrumentation-threading~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.2697059Z   Using cached opentelemetry_instrumentation_threading-0.66b2-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:53:58.3236428Z Collecting peewee~=3.14 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.3249052Z   Using cached peewee-3.19.0-py3-none-any.whl.metadata (7.0 kB)
+2026-11-29T02:53:58.3793492Z Collecting requests~=2.22 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.3806026Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-11-29T02:53:58.4407383Z Collecting rich>=13.5.2 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.4421330Z   Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+2026-11-29T02:53:58.6213698Z Collecting ruamel.yaml>=0.18.15 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.6227023Z   Using cached ruamel_yaml-0.19.1-py3-none-any.whl.metadata (16 kB)
+2026-11-29T02:53:58.6919486Z Collecting ruamel.yaml.clib==0.2.15 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.6933556Z   Using cached ruamel_yaml_clib-0.2.15-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.5 kB)
+2026-11-29T02:53:58.7386038Z Collecting semantic-version~=2.10.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.7398179Z   Using cached semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+2026-11-29T02:53:58.7885686Z Collecting structlog~=26.1.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.7897435Z   Using cached structlog-26.1.0-py3-none-any.whl.metadata (9.7 kB)
+2026-11-29T02:53:58.8492543Z Collecting tomli~=2.4.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.8504669Z   Using cached tomli-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+2026-11-29T02:53:58.9026942Z Collecting urllib3~=2.0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.9038389Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-29T02:53:58.9519635Z Collecting wcmatch~=8.3 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:58.9533026Z   Using cached wcmatch-8.5.2-py3-none-any.whl.metadata (4.8 kB)
+2026-11-29T02:53:59.0098718Z Collecting importlib-metadata<8.8.0,>=6.0 (from opentelemetry-api~=1.37.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:59.0112105Z   Using cached importlib_metadata-8.7.1-py3-none-any.whl.metadata (4.7 kB)
+2026-11-29T02:53:59.0178915Z Collecting fastapi<1.0,>=0.115 (from -r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:53:59.0191578Z   Using cached fastapi-0.163.2-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0255747Z INFO: pip is looking at multiple versions of fastapi to determine which version is compatible with other requirements. This could take a while.
+2026-11-29T02:53:59.0272306Z   Using cached fastapi-0.163.1-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0328817Z   Using cached fastapi-0.163.0-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0384911Z   Using cached fastapi-0.162.7-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0440382Z   Using cached fastapi-0.162.6-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0496578Z   Using cached fastapi-0.162.5-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0552588Z   Using cached fastapi-0.162.4-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0595989Z INFO: pip is still looking at multiple versions of fastapi to determine which version is compatible with other requirements. This could take a while.
+2026-11-29T02:53:59.0611589Z   Using cached fastapi-0.162.3-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0666679Z   Using cached fastapi-0.162.2-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0721976Z   Using cached fastapi-0.162.1-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.0776561Z   Using cached fastapi-0.162.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.0830881Z   Using cached fastapi-0.161.1-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.0874274Z INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+2026-11-29T02:53:59.0889353Z   Using cached fastapi-0.161.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.0944445Z   Using cached fastapi-0.160.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.0998572Z   Using cached fastapi-0.159.1-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1053057Z   Using cached fastapi-0.159.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1107398Z   Using cached fastapi-0.158.2-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1162323Z   Using cached fastapi-0.158.1-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1216997Z   Using cached fastapi-0.158.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1271226Z   Using cached fastapi-0.157.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1325561Z   Using cached fastapi-0.156.8-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1380628Z   Using cached fastapi-0.156.7-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1434550Z   Using cached fastapi-0.156.6-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1488319Z   Using cached fastapi-0.156.5-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1542117Z   Using cached fastapi-0.156.4-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1597280Z   Using cached fastapi-0.156.3-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1651453Z   Using cached fastapi-0.156.2-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1706509Z   Using cached fastapi-0.156.1-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1760994Z   Using cached fastapi-0.156.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1815892Z   Using cached fastapi-0.155.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1870214Z   Using cached fastapi-0.154.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1924604Z   Using cached fastapi-0.153.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.1978921Z   Using cached fastapi-0.152.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2041148Z   Using cached fastapi-0.151.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2096097Z   Using cached fastapi-0.150.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2150965Z   Using cached fastapi-0.149.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2205666Z   Using cached fastapi-0.148.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2260680Z   Using cached fastapi-0.147.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2315080Z   Using cached fastapi-0.146.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2369619Z   Using cached fastapi-0.145.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2423812Z   Using cached fastapi-0.144.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2481306Z   Using cached fastapi-0.143.5-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2538034Z   Using cached fastapi-0.143.4-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2613485Z   Using cached fastapi-0.143.3-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2684169Z   Using cached fastapi-0.143.2-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2740421Z   Using cached fastapi-0.143.1-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2796377Z   Using cached fastapi-0.143.0-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2852505Z   Using cached fastapi-0.142.4-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2908997Z   Using cached fastapi-0.142.3-py3-none-any.whl.metadata (26 kB)
+2026-11-29T02:53:59.2965886Z   Using cached fastapi-0.142.2-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.3022488Z   Using cached fastapi-0.142.1-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.3079047Z   Using cached fastapi-0.142.0-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.3135654Z   Using cached fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+2026-11-29T02:53:59.3621382Z Collecting httpx-sse>=0.4 (from mcp==1.29.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:59.3635023Z   Using cached httpx_sse-0.4.3-py3-none-any.whl.metadata (9.7 kB)
+2026-11-29T02:53:59.4134243Z Collecting pydantic-settings>=2.5.2 (from mcp==1.29.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:59.4147232Z   Using cached pydantic_settings-2.16.3-py3-none-any.whl.metadata (4.0 kB)
+2026-11-29T02:53:59.4676541Z Collecting python-multipart>=0.0.9 (from mcp==1.29.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:59.4689670Z   Using cached python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+2026-11-29T02:53:59.5218553Z Collecting sse-starlette>=1.6.1 (from mcp==1.29.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:59.5232457Z   Using cached sse_starlette-3.7.1-py3-none-any.whl.metadata (15 kB)
+2026-11-29T02:53:59.5926489Z Collecting zipp>=3.20 (from importlib-metadata<8.8.0,>=6.0->opentelemetry-api~=1.37.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:59.5939586Z   Using cached zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+2026-11-29T02:53:59.6418361Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema~=4.25.1->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:59.6433318Z   Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+2026-11-29T02:53:59.6953294Z Collecting referencing>=0.28.4 (from jsonschema~=4.25.1->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:59.6966016Z   Using cached referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+2026-11-29T02:53:59.9835100Z Collecting rpds-py>=0.7.1 (from jsonschema~=4.25.1->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:53:59.9850357Z   Using cached rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-11-29T02:54:00.0363322Z Collecting googleapis-common-protos~=1.52 (from opentelemetry-exporter-otlp-proto-http~=1.37.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.0376827Z   Using cached googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+2026-11-29T02:54:00.0863906Z Collecting opentelemetry-exporter-otlp-proto-common==1.37.0 (from opentelemetry-exporter-otlp-proto-http~=1.37.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.0877035Z   Using cached opentelemetry_exporter_otlp_proto_common-1.37.0-py3-none-any.whl.metadata (1.8 kB)
+2026-11-29T02:54:00.1383955Z Collecting opentelemetry-proto==1.37.0 (from opentelemetry-exporter-otlp-proto-http~=1.37.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.1402158Z   Using cached opentelemetry_proto-1.37.0-py3-none-any.whl.metadata (2.3 kB)
+2026-11-29T02:54:00.3611620Z Collecting protobuf<7.0,>=5.0 (from opentelemetry-proto==1.37.0->opentelemetry-exporter-otlp-proto-http~=1.37.0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.3626195Z   Using cached protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+2026-11-29T02:54:00.4178049Z Collecting opentelemetry-instrumentation==0.66b2 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.4191397Z   Using cached opentelemetry_instrumentation-0.66b2-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:00.4681684Z Collecting opentelemetry-semantic-conventions==0.66b2 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.4694707Z   Using cached opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:00.5201894Z Collecting opentelemetry-util-http==0.66b2 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.5215384Z   Using cached opentelemetry_util_http-0.66b2-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9067769Z Collecting wrapt<3.0.0,>=1.0.0 (from opentelemetry-instrumentation==0.66b2->opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9082261Z   Using cached wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+2026-11-29T02:54:00.9130837Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9144102Z   Using cached opentelemetry_instrumentation_requests-0.66b1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9173980Z Collecting opentelemetry-instrumentation==0.66b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9187181Z   Using cached opentelemetry_instrumentation-0.66b1-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:00.9213747Z Collecting opentelemetry-semantic-conventions==0.66b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9227112Z   Using cached opentelemetry_semantic_conventions-0.66b1-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:00.9251118Z Collecting opentelemetry-util-http==0.66b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9263494Z   Using cached opentelemetry_util_http-0.66b1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9295695Z INFO: pip is looking at multiple versions of opentelemetry-semantic-conventions to determine which version is compatible with other requirements. This could take a while.
+2026-11-29T02:54:00.9308585Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9320939Z   Using cached opentelemetry_instrumentation_requests-0.66b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9350081Z Collecting opentelemetry-instrumentation==0.66b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9362151Z   Using cached opentelemetry_instrumentation-0.66b0-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:00.9388205Z Collecting opentelemetry-semantic-conventions==0.66b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9400434Z   Using cached opentelemetry_semantic_conventions-0.66b0-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:00.9424027Z Collecting opentelemetry-util-http==0.66b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9437531Z   Using cached opentelemetry_util_http-0.66b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9469119Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9481214Z   Using cached opentelemetry_instrumentation_requests-0.65b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9510341Z Collecting opentelemetry-instrumentation==0.65b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9522298Z   Using cached opentelemetry_instrumentation-0.65b0-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:00.9548598Z Collecting opentelemetry-semantic-conventions==0.65b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9560600Z   Using cached opentelemetry_semantic_conventions-0.65b0-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:00.9584124Z Collecting opentelemetry-util-http==0.65b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9596170Z   Using cached opentelemetry_util_http-0.65b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9627238Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9639646Z   Using cached opentelemetry_instrumentation_requests-0.64b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9667543Z Collecting opentelemetry-instrumentation==0.64b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9679547Z   Using cached opentelemetry_instrumentation-0.64b0-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:00.9705684Z Collecting opentelemetry-semantic-conventions==0.64b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9719059Z   Using cached opentelemetry_semantic_conventions-0.64b0-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:00.9742379Z Collecting opentelemetry-util-http==0.64b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9753932Z   Using cached opentelemetry_util_http-0.64b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9785110Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9797101Z   Using cached opentelemetry_instrumentation_requests-0.63b1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9825225Z Collecting opentelemetry-instrumentation==0.63b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9836920Z   Using cached opentelemetry_instrumentation-0.63b1-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:00.9862405Z Collecting opentelemetry-semantic-conventions==0.63b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9874271Z   Using cached opentelemetry_semantic_conventions-0.63b1-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:00.9897647Z Collecting opentelemetry-util-http==0.63b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9909187Z   Using cached opentelemetry_util_http-0.63b1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9939365Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9956631Z   Using cached opentelemetry_instrumentation_requests-0.63b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:00.9984267Z Collecting opentelemetry-instrumentation==0.63b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:00.9996094Z   Using cached opentelemetry_instrumentation-0.63b0-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:01.0021983Z Collecting opentelemetry-semantic-conventions==0.63b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0033786Z   Using cached opentelemetry_semantic_conventions-0.63b0-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:01.0057009Z Collecting opentelemetry-util-http==0.63b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0068815Z   Using cached opentelemetry_util_http-0.63b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.0099021Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0114065Z   Using cached opentelemetry_instrumentation_requests-0.62b1-py3-none-any.whl.metadata (2.7 kB)
+2026-11-29T02:54:01.0139738Z Collecting opentelemetry-instrumentation==0.62b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0151532Z   Using cached opentelemetry_instrumentation-0.62b1-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:01.0206958Z Collecting opentelemetry-semantic-conventions==0.62b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0208899Z   Using cached opentelemetry_semantic_conventions-0.62b1-py3-none-any.whl.metadata (2.5 kB)
+2026-11-29T02:54:01.0221678Z Collecting opentelemetry-util-http==0.62b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0233780Z   Using cached opentelemetry_util_http-0.62b1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.0260374Z INFO: pip is still looking at multiple versions of opentelemetry-semantic-conventions to determine which version is compatible with other requirements. This could take a while.
+2026-11-29T02:54:01.0270771Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0283358Z   Using cached opentelemetry_instrumentation_requests-0.62b0-py3-none-any.whl.metadata (2.7 kB)
+2026-11-29T02:54:01.0312054Z Collecting opentelemetry-instrumentation==0.62b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0323815Z   Using cached opentelemetry_instrumentation-0.62b0-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:01.0349965Z Collecting opentelemetry-semantic-conventions==0.62b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0361825Z   Using cached opentelemetry_semantic_conventions-0.62b0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-29T02:54:01.0385598Z Collecting opentelemetry-util-http==0.62b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0397363Z   Using cached opentelemetry_util_http-0.62b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.0428185Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0440235Z   Using cached opentelemetry_instrumentation_requests-0.61b0-py3-none-any.whl.metadata (2.7 kB)
+2026-11-29T02:54:01.0468352Z Collecting opentelemetry-instrumentation==0.61b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0480130Z   Using cached opentelemetry_instrumentation-0.61b0-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:01.0506505Z Collecting opentelemetry-semantic-conventions==0.61b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0518301Z   Using cached opentelemetry_semantic_conventions-0.61b0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-29T02:54:01.0542613Z Collecting opentelemetry-util-http==0.61b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0555050Z   Using cached opentelemetry_util_http-0.61b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.0585893Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0597018Z   Using cached opentelemetry_instrumentation_requests-0.60b1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.0624593Z Collecting opentelemetry-instrumentation==0.60b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0635261Z   Using cached opentelemetry_instrumentation-0.60b1-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:01.0660987Z Collecting opentelemetry-semantic-conventions==0.60b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0671710Z   Using cached opentelemetry_semantic_conventions-0.60b1-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:01.0694356Z Collecting opentelemetry-util-http==0.60b1 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0705472Z   Using cached opentelemetry_util_http-0.60b1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.0735417Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0746466Z   Using cached opentelemetry_instrumentation_requests-0.60b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.0774181Z Collecting opentelemetry-instrumentation==0.60b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0784924Z   Using cached opentelemetry_instrumentation-0.60b0-py3-none-any.whl.metadata (7.2 kB)
+2026-11-29T02:54:01.0810133Z Collecting opentelemetry-semantic-conventions==0.60b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0822936Z   Using cached opentelemetry_semantic_conventions-0.60b0-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:01.0846135Z Collecting opentelemetry-util-http==0.60b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0857190Z   Using cached opentelemetry_util_http-0.60b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.0887295Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0898568Z   Using cached opentelemetry_instrumentation_requests-0.59b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.0926182Z Collecting opentelemetry-instrumentation==0.59b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0936975Z   Using cached opentelemetry_instrumentation-0.59b0-py3-none-any.whl.metadata (7.1 kB)
+2026-11-29T02:54:01.0962234Z Collecting opentelemetry-semantic-conventions==0.59b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.0973128Z   Using cached opentelemetry_semantic_conventions-0.59b0-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:01.0996353Z Collecting opentelemetry-util-http==0.59b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.1007444Z   Using cached opentelemetry_util_http-0.59b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.1030620Z INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+2026-11-29T02:54:01.1040057Z Collecting opentelemetry-instrumentation-requests~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.1052515Z   Using cached opentelemetry_instrumentation_requests-0.58b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.1080219Z Collecting opentelemetry-instrumentation==0.58b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.1091396Z   Using cached opentelemetry_instrumentation-0.58b0-py3-none-any.whl.metadata (7.1 kB)
+2026-11-29T02:54:01.1117098Z Collecting opentelemetry-semantic-conventions==0.58b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.1128561Z   Using cached opentelemetry_semantic_conventions-0.58b0-py3-none-any.whl.metadata (2.4 kB)
+2026-11-29T02:54:01.1151904Z Collecting opentelemetry-util-http==0.58b0 (from opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.1163277Z   Using cached opentelemetry_util_http-0.58b0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-29T02:54:01.1226158Z Collecting wrapt<2.0.0,>=1.0.0 (from opentelemetry-instrumentation==0.58b0->opentelemetry-instrumentation-requests~=0.58b0->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.1237537Z   Using cached wrapt-1.17.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+2026-11-29T02:54:01.1280111Z Collecting opentelemetry-instrumentation-threading~=0.58b0 (from semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:01.1292057Z   Using cached opentelemetry_instrumentation_threading-0.66b1-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.1315415Z INFO: pip is looking at multiple versions of opentelemetry-instrumentation-threading to determine which version is compatible with other requirements. This could take a while.
+2026-11-29T02:54:01.1336087Z   Using cached opentelemetry_instrumentation_threading-0.66b0-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.1370242Z   Using cached opentelemetry_instrumentation_threading-0.65b0-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.1405192Z   Using cached opentelemetry_instrumentation_threading-0.64b0-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.1438522Z   Using cached opentelemetry_instrumentation_threading-0.63b1-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.1471300Z   Using cached opentelemetry_instrumentation_threading-0.63b0-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.1504879Z   Using cached opentelemetry_instrumentation_threading-0.62b1-py3-none-any.whl.metadata (2.2 kB)
+2026-11-29T02:54:01.1525604Z INFO: pip is still looking at multiple versions of opentelemetry-instrumentation-threading to determine which version is compatible with other requirements. This could take a while.
+2026-11-29T02:54:01.1540976Z   Using cached opentelemetry_instrumentation_threading-0.62b0-py3-none-any.whl.metadata (2.2 kB)
+2026-11-29T02:54:01.1575560Z   Using cached opentelemetry_instrumentation_threading-0.61b0-py3-none-any.whl.metadata (2.2 kB)
+2026-11-29T02:54:01.1611931Z   Using cached opentelemetry_instrumentation_threading-0.60b1-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.1646196Z   Using cached opentelemetry_instrumentation_threading-0.60b0-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.1679981Z   Using cached opentelemetry_instrumentation_threading-0.59b0-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.1701217Z INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+2026-11-29T02:54:01.1716645Z   Using cached opentelemetry_instrumentation_threading-0.58b0-py3-none-any.whl.metadata (2.1 kB)
+2026-11-29T02:54:01.3832201Z Collecting psycopg-binary==3.3.9 (from psycopg[binary]<4.0,>=3.2->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 4))
+2026-11-29T02:54:01.3847333Z   Using cached psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2026-11-29T02:54:01.4299839Z Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi<1.0,>=0.115->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:54:01.4311291Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-11-29T02:54:02.1627838Z Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi<1.0,>=0.115->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 1))
+2026-11-29T02:54:02.1642222Z   Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-11-29T02:54:02.3926871Z Collecting charset_normalizer<4,>=2 (from requests~=2.22->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:02.3942040Z   Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-11-29T02:54:02.4752719Z Collecting httptools>=0.8.0 (from uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:54:02.4766740Z   Using cached httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+2026-11-29T02:54:02.5243123Z Collecting python-dotenv>=0.13 (from uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:54:02.5255742Z   Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+2026-11-29T02:54:02.6011216Z Collecting pyyaml>=5.1 (from uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:54:02.6025215Z   Using cached pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-11-29T02:54:02.6761650Z Collecting uvloop>=0.15.1 (from uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:54:02.6775679Z   Using cached uvloop-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+2026-11-29T02:54:02.7864605Z Collecting watchfiles>=0.20 (from uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:54:02.7878055Z   Using cached watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+2026-11-29T02:54:02.9455313Z Collecting websockets>=13.0 (from uvicorn[standard]<1.0,>=0.34->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 5))
+2026-11-29T02:54:02.9468838Z   Using cached websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-11-29T02:54:02.9940677Z Collecting bracex>=2.1.1 (from wcmatch~=8.3->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:02.9955380Z   Using cached bracex-3.2.4-py3-none-any.whl.metadata (3.3 kB)
+2026-11-29T02:54:03.0484178Z Collecting pycparser (from cffi>=1.14->cryptography<46,>=44->-r /home/runner/work/CS763-proj/CS763-proj/functional-codebase/requirements.txt (line 3))
+2026-11-29T02:54:03.0497071Z   Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-11-29T02:54:03.0983392Z Collecting face>=20.1.1 (from glom>=23.3->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:03.0995805Z   Using cached face-26.0.1-py3-none-any.whl.metadata (1.8 kB)
+2026-11-29T02:54:03.1661778Z Collecting markdown-it-py>=2.2.0 (from rich>=13.5.2->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:03.1674750Z   Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+2026-11-29T02:54:03.2144612Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.5.2->semgrep<2.0,>=1.100->-r requirements-dev.txt (line 5))
+2026-11-29T02:54:03.2156653Z   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-11-29T02:54:03.2346296Z Using cached semgrep-1.187.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-manylinux_2_34_x86_64.whl (74.7 MB)
+2026-11-29T02:54:03.2635682Z Using cached opentelemetry_api-1.37.0-py3-none-any.whl (65 kB)
+2026-11-29T02:54:03.2645817Z Using cached fastapi-0.141.1-py3-none-any.whl (131 kB)
+2026-11-29T02:54:03.2657305Z Using cached mcp-1.29.0-py3-none-any.whl (223 kB)
+2026-11-29T02:54:03.2669334Z Using cached ruamel_yaml_clib-0.2.15-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (788 kB)
+2026-11-29T02:54:03.2683443Z Using cached pyjwt-2.15.1-py3-none-any.whl (33 kB)
+2026-11-29T02:54:03.2694758Z Using cached cryptography-45.0.7-cp311-abi3-manylinux_2_34_x86_64.whl (4.5 MB)
+2026-11-29T02:54:03.2721227Z Using cached psycopg-3.3.9-py3-none-any.whl (219 kB)
+2026-11-29T02:54:03.2956933Z Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+2026-11-29T02:54:03.3286848Z Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-11-29T02:54:03.3297488Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-11-29T02:54:03.3310794Z Using cached ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+2026-11-29T02:54:03.3360936Z Using cached boltons-21.0.0-py2.py3-none-any.whl (193 kB)
+2026-11-29T02:54:03.3373057Z Using cached click-8.4.2-py3-none-any.whl (119 kB)
+2026-11-29T02:54:03.3384793Z Using cached click_option_group-0.5.10-py3-none-any.whl (11 kB)
+2026-11-29T02:54:03.3396299Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-11-29T02:54:03.3407757Z Using cached exceptiongroup-1.2.2-py3-none-any.whl (16 kB)
+2026-11-29T02:54:03.3419263Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-11-29T02:54:03.3430921Z Using cached importlib_metadata-8.7.1-py3-none-any.whl (27 kB)
+2026-11-29T02:54:03.3442320Z Using cached jsonschema-4.25.1-py3-none-any.whl (90 kB)
+2026-11-29T02:54:03.3454502Z Using cached opentelemetry_exporter_otlp_proto_http-1.37.0-py3-none-any.whl (19 kB)
+2026-11-29T02:54:03.3466119Z Using cached opentelemetry_exporter_otlp_proto_common-1.37.0-py3-none-any.whl (18 kB)
+2026-11-29T02:54:03.3477597Z Using cached opentelemetry_proto-1.37.0-py3-none-any.whl (72 kB)
+2026-11-29T02:54:03.3489253Z Using cached googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+2026-11-29T02:54:03.3501740Z Using cached opentelemetry_instrumentation_requests-0.58b0-py3-none-any.whl (12 kB)
+2026-11-29T02:54:03.3513366Z Using cached opentelemetry_semantic_conventions-0.58b0-py3-none-any.whl (207 kB)
+2026-11-29T02:54:03.3525348Z Using cached opentelemetry_instrumentation-0.58b0-py3-none-any.whl (33 kB)
+2026-11-29T02:54:03.3537020Z Using cached opentelemetry_util_http-0.58b0-py3-none-any.whl (7.7 kB)
+2026-11-29T02:54:03.3548642Z Using cached opentelemetry_instrumentation_threading-0.58b0-py3-none-any.whl (9.3 kB)
+2026-11-29T02:54:03.3559923Z Using cached opentelemetry_sdk-1.37.0-py3-none-any.whl (131 kB)
+2026-11-29T02:54:03.3571544Z Using cached peewee-3.19.0-py3-none-any.whl (411 kB)
+2026-11-29T02:54:03.3584538Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-11-29T02:54:03.3596372Z Using cached protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+2026-11-29T02:54:03.3609471Z Using cached psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2026-11-29T02:54:03.3634310Z Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-11-29T02:54:03.3647607Z Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-11-29T02:54:03.3667372Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-11-29T02:54:03.3679683Z Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-11-29T02:54:03.3691596Z Using cached idna-3.20-py3-none-any.whl (69 kB)
+2026-11-29T02:54:03.3703272Z Using cached semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+2026-11-29T02:54:03.3714685Z Using cached structlog-26.1.0-py3-none-any.whl (73 kB)
+2026-11-29T02:54:03.3726649Z Using cached tomli-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (253 kB)
+2026-11-29T02:54:03.3738703Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-29T02:54:03.3750172Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-29T02:54:03.3761884Z Using cached wcmatch-8.5.2-py3-none-any.whl (39 kB)
+2026-11-29T02:54:03.3773821Z Using cached wrapt-1.17.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (88 kB)
+2026-11-29T02:54:03.3785315Z Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-11-29T02:54:03.3796691Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-11-29T02:54:03.3808123Z Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-11-29T02:54:03.3820086Z Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-11-29T02:54:03.3831710Z Using cached bracex-3.2.4-py3-none-any.whl (14 kB)
+2026-11-29T02:54:03.3843701Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-11-29T02:54:03.3855695Z Using cached cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-11-29T02:54:03.3867805Z Using cached glom-25.12.0-py3-none-any.whl (103 kB)
+2026-11-29T02:54:03.3879251Z Using cached face-26.0.1-py3-none-any.whl (57 kB)
+2026-11-29T02:54:03.3890875Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+2026-11-29T02:54:03.3902803Z Using cached httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+2026-11-29T02:54:03.3916133Z Using cached httpx_sse-0.4.3-py3-none-any.whl (9.0 kB)
+2026-11-29T02:54:03.3927812Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-11-29T02:54:03.3939669Z Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+2026-11-29T02:54:03.3951334Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-29T02:54:03.3963282Z Using cached pydantic_settings-2.16.3-py3-none-any.whl (82 kB)
+2026-11-29T02:54:03.3975157Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-11-29T02:54:03.3990974Z Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+2026-11-29T02:54:03.4002569Z Using cached python_multipart-0.0.34-py3-none-any.whl (32 kB)
+2026-11-29T02:54:03.4014733Z Using cached pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-11-29T02:54:03.4028937Z Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+2026-11-29T02:54:03.4040546Z Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+2026-11-29T02:54:03.4053226Z Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+2026-11-29T02:54:03.4065010Z Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-11-29T02:54:03.4076885Z Using cached rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+2026-11-29T02:54:03.4089870Z Using cached ruamel_yaml-0.19.1-py3-none-any.whl (118 kB)
+2026-11-29T02:54:03.4101745Z Using cached sse_starlette-3.7.1-py3-none-any.whl (18 kB)
+2026-11-29T02:54:03.4113306Z Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+2026-11-29T02:54:03.4125612Z Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-11-29T02:54:03.4137778Z Using cached uvloop-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+2026-11-29T02:54:03.4165595Z Using cached watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+2026-11-29T02:54:03.4179113Z Using cached websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-11-29T02:54:03.4190940Z Using cached zipp-4.1.2-py3-none-any.whl (10 kB)
+2026-11-29T02:54:03.4202310Z Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+2026-11-29T02:54:03.8104453Z Installing collected packages: peewee, boltons, zipp, wrapt, websockets, uvloop, urllib3, typing-extensions, tomli, structlog, semantic-version, ruff, ruamel.yaml.clib, ruamel.yaml, rpds-py, pyyaml, python-multipart, python-dotenv, PyJWT, pygments, pycparser, psycopg-binary, protobuf, pluggy, packaging, opentelemetry-util-http, mdurl, iniconfig, idna, httpx-sse, httptools, h11, face, exceptiongroup, colorama, click, charset_normalizer, certifi, bracex, attrs, annotated-types, annotated-doc, wcmatch, uvicorn, typing-inspection, requests, referencing, pytest, pydantic-core, psycopg, opentelemetry-proto, markdown-it-py, importlib-metadata, httpcore, googleapis-common-protos, glom, click-option-group, cffi, anyio, watchfiles, starlette, rich, pydantic, opentelemetry-exporter-otlp-proto-common, opentelemetry-api, jsonschema-specifications, httpx, cryptography, sse-starlette, pydantic-settings, opentelemetry-semantic-conventions, jsonschema, fastapi, opentelemetry-sdk, opentelemetry-instrumentation, mcp, opentelemetry-instrumentation-threading, opentelemetry-instrumentation-requests, opentelemetry-exporter-otlp-proto-http, semgrep
+2026-11-29T02:54:10.3861267Z 
+2026-11-29T02:54:10.3930528Z Successfully installed PyJWT-2.15.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 boltons-21.0.0 bracex-3.2.4 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.4.2 click-option-group-0.5.10 colorama-0.4.6 cryptography-45.0.7 exceptiongroup-1.2.2 face-26.0.1 fastapi-0.141.1 glom-25.12.0 googleapis-common-protos-1.76.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 httpx-sse-0.4.3 idna-3.20 importlib-metadata-8.7.1 iniconfig-2.3.1 jsonschema-4.25.1 jsonschema-specifications-2025.9.1 markdown-it-py-4.3.0 mcp-1.29.0 mdurl-0.1.2 opentelemetry-api-1.37.0 opentelemetry-exporter-otlp-proto-common-1.37.0 opentelemetry-exporter-otlp-proto-http-1.37.0 opentelemetry-instrumentation-0.58b0 opentelemetry-instrumentation-requests-0.58b0 opentelemetry-instrumentation-threading-0.58b0 opentelemetry-proto-1.37.0 opentelemetry-sdk-1.37.0 opentelemetry-semantic-conventions-0.58b0 opentelemetry-util-http-0.58b0 packaging-26.4 peewee-3.19.0 pluggy-1.7.0 protobuf-6.33.6 psycopg-3.3.9 psycopg-binary-3.3.9 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.3 pygments-2.21.0 pytest-9.2.0 python-dotenv-1.2.4 python-multipart-0.0.34 pyyaml-6.0.4 referencing-0.37.0 requests-2.34.2 rich-15.0.0 rpds-py-2026.9.1 ruamel.yaml-0.19.1 ruamel.yaml.clib-0.2.15 ruff-0.17.6 semantic-version-2.10.0 semgrep-1.187.0 sse-starlette-3.7.1 starlette-1.10.0 structlog-26.1.0 tomli-2.4.1 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.0 uvicorn-0.55.0 uvloop-0.23.0 watchfiles-1.3.0 wcmatch-8.5.2 websockets-17.4 wrapt-1.17.3 zipp-4.1.2
+2026-11-29T02:54:11.0711190Z Requirement already satisfied: httpx in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (0.29.0)
+2026-11-29T02:54:11.0715679Z Requirement already satisfied: pytest in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (9.2.0)
+2026-11-29T02:54:11.0726152Z Requirement already satisfied: anyio in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from httpx) (4.16.0)
+2026-11-29T02:54:11.0730533Z Requirement already satisfied: certifi in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from httpx) (2026.11.20)
+2026-11-29T02:54:11.0736179Z Requirement already satisfied: httpcore==1.* in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from httpx) (1.0.9)
+2026-11-29T02:54:11.0740145Z Requirement already satisfied: idna in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from httpx) (3.20)
+2026-11-29T02:54:11.0759985Z Requirement already satisfied: h11>=0.16 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from httpcore==1.*->httpx) (0.16.0)
+2026-11-29T02:54:11.0773715Z Requirement already satisfied: iniconfig>=2 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pytest) (2.3.1)
+2026-11-29T02:54:11.0778422Z Requirement already satisfied: packaging>=24 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pytest) (26.4)
+2026-11-29T02:54:11.0783607Z Requirement already satisfied: pluggy<2,>=1.6 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pytest) (1.7.0)
+2026-11-29T02:54:11.0788441Z Requirement already satisfied: pygments>=2.15 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pytest) (2.21.0)
+2026-11-29T02:54:11.0832450Z Requirement already satisfied: typing_extensions>=4.16.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from anyio->httpx) (4.16.0)
+2026-11-29T02:54:11.2107607Z ##[group]Run ruff check .
+2026-11-29T02:54:11.2107934Z [36;1mruff check .[0m
+2026-11-29T02:54:11.2108167Z [36;1mruff format .[0m
+2026-11-29T02:54:11.2143563Z shell: /usr/bin/bash -e {0}
+2026-11-29T02:54:11.2143831Z env:
+2026-11-29T02:54:11.2144115Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:11.2144608Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T02:54:11.2145078Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:11.2145495Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:11.2145935Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:11.2146363Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T02:54:11.2146709Z ##[endgroup]
+2026-11-29T02:54:11.2301560Z All checks passed!
+2026-11-29T02:54:11.2412063Z 4 files reformatted, 14 files left unchanged
+2026-11-29T02:54:11.2454458Z ##[group]Run cd functional-codebase && python -m pytest -q
+2026-11-29T02:54:11.2454951Z [36;1mcd functional-codebase && python -m pytest -q[0m
+2026-11-29T02:54:11.2489733Z shell: /usr/bin/bash -e {0}
+2026-11-29T02:54:11.2489994Z env:
+2026-11-29T02:54:11.2490270Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:11.2490756Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T02:54:11.2491220Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:11.2491644Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:11.2492105Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:11.2492545Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T02:54:11.2493117Z ##[endgroup]
+2026-11-29T02:54:14.5866865Z .....................                                                    [100%]
+2026-11-29T02:54:14.5867579Z =============================== warnings summary ===============================
+2026-11-29T02:54:14.5868354Z ../../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1
+2026-11-29T02:54:14.5869871Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+2026-11-29T02:54:14.5871236Z     from starlette.testclient import TestClient as TestClient  # noqa
+2026-11-29T02:54:14.5871640Z 
+2026-11-29T02:54:14.5871928Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-29T02:54:14.5873249Z 21 passed, 1 warning in 2.73s
+2026-11-29T02:54:14.6631887Z ##[group]Run docker run --rm -v "$GITHUB_WORKSPACE:/work:ro" aquasec/trivy:0.68.2 fs --scanners vuln --detection-priority comprehensive --severity HIGH,CRITICAL --ignore-unfixed --exit-code 0 /work
+2026-11-29T02:54:14.6633684Z [36;1mdocker run --rm -v "$GITHUB_WORKSPACE:/work:ro" aquasec/trivy:0.68.2 fs --scanners vuln --detection-priority comprehensive --severity HIGH,CRITICAL --ignore-unfixed --exit-code 0 /work[0m
+2026-11-29T02:54:14.6675632Z shell: /usr/bin/bash -e {0}
+2026-11-29T02:54:14.6676008Z env:
+2026-11-29T02:54:14.6676422Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:14.6677169Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T02:54:14.6677918Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:14.6678595Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:14.6679115Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:14.6679606Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T02:54:14.6679961Z ##[endgroup]
+2026-11-29T02:54:14.7885357Z Unable to find image 'aquasec/trivy:0.68.2' locally
+2026-11-29T02:54:15.0282575Z 0.68.2: Pulling from aquasec/trivy
+2026-11-29T02:54:15.1417219Z 070bf0bbc310: Pulling fs layer
+2026-11-29T02:54:15.1418938Z 859a733a5341: Pulling fs layer
+2026-11-29T02:54:15.1422125Z 55fe6d546401: Pulling fs layer
+2026-11-29T02:54:15.1422612Z 014e56e61396: Pulling fs layer
+2026-11-29T02:54:15.1947180Z 070bf0bbc310: Download complete
+2026-11-29T02:54:15.2917741Z 55fe6d546401: Download complete
+2026-11-29T02:54:15.2925628Z 014e56e61396: Download complete
+2026-11-29T02:54:15.3917528Z 859a733a5341: Download complete
+2026-11-29T02:54:15.3948512Z 014e56e61396: Pull complete
+2026-11-29T02:54:15.4937201Z 55fe6d546401: Pull complete
+2026-11-29T02:54:16.0884101Z 070bf0bbc310: Pull complete
+2026-11-29T02:54:16.0892418Z 859a733a5341: Pull complete
+2026-11-29T02:54:16.0893702Z Digest: sha256:05d0126976bdedcd0782a0336f77832dbea1c81b9cc5e4b3a5ea5d2ec863aca7
+2026-11-29T02:54:16.0895125Z Status: Downloaded newer image for aquasec/trivy:0.68.2
+2026-11-29T02:54:18.0019935Z 2026-11-29T02:54:18Z	INFO	[vulndb] Need to update DB
+2026-11-29T02:54:18.0020781Z 2026-11-29T02:54:18Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-11-29T02:54:18.0021762Z 2026-11-29T02:54:18Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-11-29T02:54:29.3682350Z 3.91 MiB / 138.72 MiB [->____________________________________________________________] 2.82% ? p/s ?8.22 MiB / 138.72 MiB [--->__________________________________________________________] 5.92% ? p/s ?12.72 MiB / 138.72 MiB [----->_______________________________________________________] 9.17% ? p/s ?16.97 MiB / 138.72 MiB [----->_________________________________________] 12.23% 21.79 MiB p/s ETA 5s21.28 MiB / 138.72 MiB [------->_______________________________________] 15.34% 21.79 MiB p/s ETA 5s26.09 MiB / 138.72 MiB [-------->______________________________________] 18.81% 21.79 MiB p/s ETA 5s30.59 MiB / 138.72 MiB [---------->____________________________________] 22.05% 21.85 MiB p/s ETA 4s34.97 MiB / 138.72 MiB [----------->___________________________________] 25.21% 21.85 MiB p/s ETA 4s39.53 MiB / 138.72 MiB [------------->_________________________________] 28.50% 21.85 MiB p/s ETA 4s44.56 MiB / 138.72 MiB [--------------->_______________________________] 32.12% 21.94 MiB p/s ETA 4s49.03 MiB / 138.72 MiB [---------------->______________________________] 35.35% 21.94 MiB p/s ETA 4s53.66 MiB / 138.72 MiB [------------------>____________________________] 38.68% 21.94 MiB p/s ETA 3s57.87 MiB / 138.72 MiB [------------------->___________________________] 41.72% 21.96 MiB p/s ETA 3s62.00 MiB / 138.72 MiB [--------------------->_________________________] 44.69% 21.96 MiB p/s ETA 3s66.09 MiB / 138.72 MiB [---------------------->________________________] 47.65% 21.96 MiB p/s ETA 3s70.41 MiB / 138.72 MiB [----------------------->_______________________] 50.75% 21.89 MiB p/s ETA 3s74.72 MiB / 138.72 MiB [------------------------->_____________________] 53.86% 21.89 MiB p/s ETA 2s78.28 MiB / 138.72 MiB [-------------------------->____________________] 56.43% 21.89 MiB p/s ETA 2s82.47 MiB / 138.72 MiB [--------------------------->___________________] 59.45% 21.77 MiB p/s ETA 2s87.00 MiB / 138.72 MiB [----------------------------->_________________] 62.72% 21.77 MiB p/s ETA 2s91.22 MiB / 138.72 MiB [------------------------------>________________] 65.76% 21.77 MiB p/s ETA 2s95.16 MiB / 138.72 MiB [-------------------------------->______________] 68.60% 21.73 MiB p/s ETA 2s99.41 MiB / 138.72 MiB [--------------------------------->_____________] 71.66% 21.73 MiB p/s ETA 1s104.16 MiB / 138.72 MiB [---------------------------------->___________] 75.08% 21.73 MiB p/s ETA 1s108.22 MiB / 138.72 MiB [----------------------------------->__________] 78.01% 21.73 MiB p/s ETA 1s112.72 MiB / 138.72 MiB [------------------------------------->________] 81.26% 21.73 MiB p/s ETA 1s117.03 MiB / 138.72 MiB [-------------------------------------->_______] 84.37% 21.73 MiB p/s ETA 0s121.97 MiB / 138.72 MiB [---------------------------------------->_____] 87.92% 21.81 MiB p/s ETA 0s126.72 MiB / 138.72 MiB [------------------------------------------>___] 91.35% 21.81 MiB p/s ETA 0s131.72 MiB / 138.72 MiB [------------------------------------------->__] 94.95% 21.81 MiB p/s ETA 0s136.09 MiB / 138.72 MiB [--------------------------------------------->] 98.11% 21.92 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 21.92 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 21.92 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 20.79 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 20.79 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 20.79 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 19.45 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 19.45 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 19.45 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 18.20 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 18.20 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 18.20 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 17.02 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 17.02 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 17.02 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 15.92 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 15.92 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 15.92 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 14.90 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 14.90 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------->] 100.00% 14.90 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [------------------------------------------------] 100.00% 13.81 MiB p/s 10s2026-11-29T02:54:29Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-11-29T02:54:29.3708515Z 2026-11-29T02:54:29Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-29T02:54:29.3828330Z 2026-11-29T02:54:29Z	WARN	[pip] Unable to find python `site-packages` directory. License detection is skipped.	err="unable to find path to Python executable"
+2026-11-29T02:54:29.3830361Z 2026-11-29T02:54:29Z	INFO	Number of language-specific files	num=1
+2026-11-29T02:54:29.3831152Z 2026-11-29T02:54:29Z	INFO	[pip] Detecting vulnerabilities...
+2026-11-29T02:54:29.3909532Z 
+2026-11-29T02:54:29.3909897Z Report Summary
+2026-11-29T02:54:29.3910078Z 
+2026-11-29T02:54:29.3914248Z ┌──────────────────────────────────────┬──────┬─────────────────┐
+2026-11-29T02:54:29.3915329Z │                Target                │ Type │ Vulnerabilities │
+2026-11-29T02:54:29.3916125Z ├──────────────────────────────────────┼──────┼─────────────────┤
+2026-11-29T02:54:29.3916942Z │ functional-codebase/requirements.txt │ pip  │       10        │
+2026-11-29T02:54:29.3917798Z └──────────────────────────────────────┴──────┴─────────────────┘
+2026-11-29T02:54:29.3918362Z Legend:
+2026-11-29T02:54:29.3918668Z - '-': Not scanned
+2026-11-29T02:54:29.3919080Z - '0': Clean (no security findings detected)
+2026-11-29T02:54:29.3919444Z 
+2026-11-29T02:54:29.3919452Z 
+2026-11-29T02:54:29.3919655Z functional-codebase/requirements.txt (pip)
+2026-11-29T02:54:29.3920222Z ==========================================
+2026-11-29T02:54:29.3920717Z Total: 10 (HIGH: 9, CRITICAL: 1)
+2026-11-29T02:54:29.3921005Z 
+2026-11-29T02:54:29.3922174Z ┌──────────────┬─────────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────────────────┐
+2026-11-29T02:54:29.3924058Z │   Library    │    Vulnerability    │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                            │
+2026-11-29T02:54:29.3925878Z ├──────────────┼─────────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3927584Z │ PyJWT        │ CVE-2026-102268     │ CRITICAL │ fixed  │ 2.10              │ 2.14.0        │ pyjwt: PyJWT: Authentication bypass via improper public key │
+2026-11-29T02:54:29.3929081Z │              │                     │          │        │                   │               │ validation                                                  │
+2026-11-29T02:54:29.3930367Z │              │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-102268                 │
+2026-11-29T02:54:29.3931817Z │              ├─────────────────────┼──────────┤        │                   │               ├─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3933479Z │              │ CVE-2026-102267     │ HIGH     │        │                   │               │ pyjwt: pyjwt: Verification key substitution via unvalidated │
+2026-11-29T02:54:29.3934991Z │              │                     │          │        │                   │               │ JWKS redirects                                              │
+2026-11-29T02:54:29.3936315Z │              │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-102267                 │
+2026-11-29T02:54:29.3938408Z │              ├─────────────────────┤          │        │                   │               ├─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3939915Z │              │ CVE-2026-102271     │          │        │                   │               │ pyjwt: PyJWT: Authentication bypass via acceptance of DER   │
+2026-11-29T02:54:29.3941327Z │              │                     │          │        │                   │               │ public keys as HMAC...                                      │
+2026-11-29T02:54:29.3942650Z │              │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-102271                 │
+2026-11-29T02:54:29.3944512Z │              ├─────────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3946087Z │              │ CVE-2026-32597      │          │        │                   │ 2.12.0        │ pyjwt: PyJWT accepts unknown `crit` header extensions (RFC  │
+2026-11-29T02:54:29.3947672Z │              │                     │          │        │                   │               │ 7515 §4.1.11 MUST violation)...                             │
+2026-11-29T02:54:29.3948987Z │              │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-32597                  │
+2026-11-29T02:54:29.3950500Z │              ├─────────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3952064Z │              │ CVE-2026-48526      │          │        │                   │ 2.13.0        │ python-pyjwt: PyJWT: Authentication bypass due to forged    │
+2026-11-29T02:54:29.3953736Z │              │                     │          │        │                   │               │ JSON Web Tokens                                             │
+2026-11-29T02:54:29.3955155Z │              │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-48526                  │
+2026-11-29T02:54:29.3956692Z │              ├─────────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3958260Z │              │ GHSA-pxh4-856f-4h89 │          │        │                   │ 2.14.0        │ PyJWT: HS256/384/512 verify accepts empty HMAC key via oct  │
+2026-11-29T02:54:29.3959661Z │              │                     │          │        │                   │               │ JWK (PyJWK/PyJWKClient) enabling...                         │
+2026-11-29T02:54:29.3960990Z │              │                     │          │        │                   │               │ https://github.com/advisories/GHSA-pxh4-856f-4h89           │
+2026-11-29T02:54:29.3963500Z ├──────────────┼─────────────────────┤          │        ├───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3965547Z │ cryptography │ CVE-2026-26007      │          │        │ 44                │ 46.0.5        │ cryptography: cryptography Subgroup Attack Due to Missing   │
+2026-11-29T02:54:29.3967133Z │              │                     │          │        │                   │               │ Subgroup Validation for SECT Curves...                      │
+2026-11-29T02:54:29.3968522Z │              │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-26007                  │
+2026-11-29T02:54:29.3970057Z │              ├─────────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3971657Z │              │ CVE-2026-69247      │          │        │                   │ 50.0.0        │ python-cryptography: python-cryptography: PKCS#7            │
+2026-11-29T02:54:29.3973348Z │              │                     │          │        │                   │               │ EnvelopedData decryption exposes a Bleichenbacher oracle    │
+2026-11-29T02:54:29.3974856Z │              │                     │          │        │                   │               │ through distinguishable errors...                           │
+2026-11-29T02:54:29.3976290Z │              │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-69247                  │
+2026-11-29T02:54:29.3977896Z │              ├─────────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3979474Z │              │ CVE-2026-69249      │          │        │                   │ 49.0.0        │ python-cryptography: python-cryptography: Duplicate         │
+2026-11-29T02:54:29.3981030Z │              │                     │          │        │                   │               │ self-signed intermediates can cause exponential             │
+2026-11-29T02:54:29.3982465Z │              │                     │          │        │                   │               │ path-building                                               │
+2026-11-29T02:54:29.3985330Z │              │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-69249                  │
+2026-11-29T02:54:29.3986674Z │              ├─────────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+2026-11-29T02:54:29.3987947Z │              │ GHSA-537c-gmf6-5ccf │          │        │                   │ 48.0.1        │ Vulnerable OpenSSL included in cryptography wheels          │
+2026-11-29T02:54:29.3989822Z │              │                     │          │        │                   │               │ https://github.com/advisories/GHSA-537c-gmf6-5ccf           │
+2026-11-29T02:54:29.3992166Z └──────────────┴─────────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────────────────┘
+2026-11-29T02:54:33.1983281Z ##[group]Run cd functional-codebase && semgrep scan --config p/python app tests
+2026-11-29T02:54:33.1983983Z [36;1mcd functional-codebase && semgrep scan --config p/python app tests[0m
+2026-11-29T02:54:33.2017826Z shell: /usr/bin/bash -e {0}
+2026-11-29T02:54:33.2018093Z env:
+2026-11-29T02:54:33.2018373Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:33.2018898Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T02:54:33.2019387Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:33.2019825Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:33.2020244Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:33.2020673Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T02:54:33.2021049Z ##[endgroup]
+2026-11-29T02:54:35.0320192Z                
+2026-11-29T02:54:35.0320688Z                
+2026-11-29T02:54:35.0321227Z ┌─────────────┐
+2026-11-29T02:54:35.0321475Z │ Scan Status │
+2026-11-29T02:54:35.0321702Z └─────────────┘
+2026-11-29T02:54:35.0324089Z   Scanning 3 files tracked by git with 151 Code rules:
+2026-11-29T02:54:35.0328582Z   Scanning 1 file with 151 python rules.
+2026-11-29T02:54:35.9924684Z                 
+2026-11-29T02:54:35.9925115Z                 
+2026-11-29T02:54:35.9925716Z ┌──────────────┐
+2026-11-29T02:54:35.9926109Z │ Scan Summary │
+2026-11-29T02:54:35.9926511Z └──────────────┘
+2026-11-29T02:54:35.9933813Z ✅ Scan completed successfully.
+2026-11-29T02:54:35.9945998Z  • Findings: 0 (0 blocking)
+2026-11-29T02:54:35.9946475Z  • Rules run: 151
+2026-11-29T02:54:35.9946889Z  • Targets scanned: 1
+2026-11-29T02:54:35.9947334Z  • Parsed lines: ~100.0%
+2026-11-29T02:54:35.9947775Z  • Scan skipped: 
+2026-11-29T02:54:35.9948277Z    ◦ Files matching .semgrepignore patterns: 3
+2026-11-29T02:54:35.9948975Z  • Scan was limited to files tracked by git
+2026-11-29T02:54:35.9949709Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-11-29T02:54:35.9950385Z Ran 151 rules on 1 file: 0 findings.
+2026-11-29T02:54:35.9950854Z (need more rules? `semgrep login` for additional free Semgrep Registry rules)
+2026-11-29T02:54:35.9951215Z 
+2026-11-29T02:54:35.9997224Z If Semgrep missed a finding, please send us feedback to let us know!
+2026-11-29T02:54:35.9998035Z See https://semgrep.dev/docs/reporting-false-negatives/
+2026-11-29T02:54:36.8097033Z ##[group]Run SonarSource/sonarqube-scan-action@v8.4.1
+2026-11-29T02:54:36.8097430Z with:
+2026-11-29T02:54:36.8097637Z   projectBaseDir: .
+2026-11-29T02:54:36.8097868Z   scannerVersion: 8.3.1.16491
+2026-11-29T02:54:36.8098324Z   scannerBinariesUrl: https://binaries.sonarsource.com/Distribution/sonar-scanner-cli
+2026-11-29T02:54:36.8098825Z   skipSignatureVerification: false
+2026-11-29T02:54:36.8099119Z env:
+2026-11-29T02:54:36.8099383Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:36.8099861Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T02:54:36.8100326Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:36.8100748Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:36.8101179Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T02:54:36.8101603Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T02:54:36.8102477Z   SONAR_TOKEN: ***
+2026-11-29T02:54:36.8102713Z ##[endgroup]
+2026-11-29T02:54:36.9092443Z Installing Sonar Scanner CLI 8.3.1.16491 for linux-x64...
+2026-11-29T02:54:36.9093921Z Downloading from: https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.3.1.16491-linux-x64.zip
+2026-11-29T02:54:37.3398724Z Downloading signature from: https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.3.1.16491-linux-x64.zip.asc
+2026-11-29T02:54:37.4170050Z Importing SonarSource public key from hkps://keyserver.ubuntu.com...
+2026-11-29T02:54:37.4186348Z [command]/usr/bin/gpg --homedir /home/runner/work/_temp/gpg-84c25572 --batch --keyserver hkps://keyserver.ubuntu.com --recv-keys 679F1EE92B19609DE816FDE81DB198F93525EC1A
+2026-11-29T02:54:37.4352397Z gpg: keybox '/home/runner/work/_temp/gpg-84c25572/pubring.kbx' created
+2026-11-29T02:54:38.0925570Z gpg: /home/runner/work/_temp/gpg-84c25572/trustdb.gpg: trustdb created
+2026-11-29T02:54:38.0933693Z gpg: key 1DB198F93525EC1A: public key "SonarSource Sàrl <infra@sonarsource.com>" imported
+2026-11-29T02:54:38.0987722Z gpg: Total number processed: 1
+2026-11-29T02:54:38.0988207Z gpg:               imported: 1
+2026-11-29T02:54:38.0993620Z Successfully imported key from hkps://keyserver.ubuntu.com
+2026-11-29T02:54:38.0994218Z ✓ SonarSource public key imported successfully
+2026-11-29T02:54:38.0995045Z Verifying GPG signature...
+2026-11-29T02:54:38.1011115Z [command]/usr/bin/gpg --homedir /home/runner/work/_temp/gpg-84c25572 --batch --verify /home/runner/work/_temp/44b5ee46-7e7f-4f88-946c-31782bc3e0f1 /home/runner/work/_temp/74c422ef-0de3-4646-ab04-1b2e3fe7de7c
+2026-11-29T02:54:38.1985507Z gpg: Signature made Mon Nov  2 14:30:12 2026 UTC
+2026-11-29T02:54:38.1986227Z gpg:                using RSA key 06D0369BE1D0B06997DA66E8C33B56C147B01975
+2026-11-29T02:54:38.1994751Z gpg: Good signature from "SonarSource Sàrl <infra@sonarsource.com>" [unknown]
+2026-11-29T02:54:38.2002760Z gpg: WARNING: This subkey has been revoked by its owner!
+2026-11-29T02:54:38.2010595Z gpg: reason for revocation: Key is superseded
+2026-11-29T02:54:38.2011648Z gpg: revocation comment: Superseded by the 6-month signing-subkey rotation.
+2026-11-29T02:54:38.2013075Z gpg: WARNING: This key is not certified with a trusted signature!
+2026-11-29T02:54:38.2014158Z gpg:          There is no indication that the signature belongs to the owner.
+2026-11-29T02:54:38.2015187Z Primary key fingerprint: 679F 1EE9 2B19 609D E816  FDE8 1DB1 98F9 3525 EC1A
+2026-11-29T02:54:38.2016347Z      Subkey fingerprint: 06D0 369B E1D0 B069 97DA  66E8 C33B 56C1 47B0 1975
+2026-11-29T02:54:38.2021969Z ✓ GPG signature verification passed
+2026-11-29T02:54:38.2055611Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/74c422ef-0de3-4646-ab04-1b2e3fe7de7c.zip
+2026-11-29T02:54:39.5726868Z Sonar Scanner CLI cached to: /opt/hostedtoolcache/sonar-scanner-cli/8.3.1-build.16491/linux-x64
+2026-11-29T02:54:39.5745887Z [command]/opt/hostedtoolcache/sonar-scanner-cli/8.3.1-build.16491/linux-x64/bin/sonar-scanner -Dsonar.projectBaseDir=.
+2026-11-29T02:54:40.0236873Z 02:54:40.021 INFO  Scanner configuration file: /opt/hostedtoolcache/sonar-scanner-cli/8.3.1-build.16491/linux-x64/conf/sonar-scanner.properties
+2026-11-29T02:54:40.0243147Z 02:54:40.023 INFO  Project root configuration file: /home/runner/work/CS763-proj/CS763-proj/sonar-project.properties
+2026-11-29T02:54:40.0395393Z 02:54:40.039 INFO  SonarScanner CLI 8.3.1.16491
+2026-11-29T02:54:40.0464287Z 02:54:40.045 INFO  Linux 7.0.0-1020-azure amd64
+2026-11-29T02:54:42.8567573Z 02:54:42.856 INFO  Communicating with SonarQube Cloud
+2026-11-29T02:54:42.8574036Z 02:54:42.857 INFO  JRE provisioning: os[linux], arch[x86_64]
+2026-11-29T02:54:46.1396744Z 02:54:46.139 INFO  Starting SonarScanner Engine...
+2026-11-29T02:54:46.1399094Z 02:54:46.139 INFO  Java 21.0.13.1 Eclipse Adoptium (64-bit)
+2026-11-29T02:54:48.9807912Z 02:54:48.980 INFO  Load global settings
+2026-11-29T02:54:49.7651906Z 02:54:49.764 INFO  Load global settings (done) | time=784ms
+2026-11-29T02:54:49.7738863Z 02:54:49.770 INFO  Server id: 1BD809FA-AWHW8ct9-T_TB3XqouNu
+2026-11-29T02:54:49.7804315Z 02:54:49.779 INFO  Found an active CI vendor: 'Github Actions'
+2026-11-29T02:54:50.1223838Z 02:54:50.121 INFO  Loading required plugins
+2026-11-29T02:54:50.1224525Z 02:54:50.122 INFO  Load plugins index
+2026-11-29T02:54:50.2854830Z 02:54:50.284 INFO  Load plugins index (done) | time=162ms
+2026-11-29T02:54:50.3667104Z 02:54:50.365 INFO  Load/download plugins
+2026-11-29T02:54:51.3644662Z 02:54:51.362 INFO  Load/download plugins (done) | time=997ms
+2026-11-29T02:54:51.5051428Z 02:54:51.504 INFO  Loaded core extensions: architecture, a3s, sca, cbom
+2026-11-29T02:54:51.7593352Z 02:54:51.757 INFO  Load project settings for component key: 'ramired2_CS763-proj'
+2026-11-29T02:54:52.0026709Z 02:54:52.001 INFO  Load project settings for component key: 'ramired2_CS763-proj' (done) | time=244ms
+2026-11-29T02:54:52.2214571Z 02:54:52.220 INFO  Process project properties
+2026-11-29T02:54:52.3355403Z 02:54:52.332 INFO  Project key: ramired2_CS763-proj
+2026-11-29T02:54:52.3355923Z 02:54:52.333 INFO  Base dir: /home/runner/work/CS763-proj/CS763-proj
+2026-11-29T02:54:52.3356468Z 02:54:52.333 INFO  Working dir: /home/runner/work/CS763-proj/CS763-proj/.scannerwork
+2026-11-29T02:54:52.3626307Z 02:54:52.362 INFO  Check ALM binding of project 'ramired2_CS763-proj'
+2026-11-29T02:54:52.5231614Z 02:54:52.522 INFO  Detected project binding: BOUND
+2026-11-29T02:54:52.5234645Z 02:54:52.522 INFO  Check ALM binding of project 'ramired2_CS763-proj' (done) | time=160ms
+2026-11-29T02:54:52.5263791Z 02:54:52.526 INFO  Load branch configuration
+2026-11-29T02:54:52.5275988Z 02:54:52.527 INFO  Github event: push
+2026-11-29T02:54:52.5289195Z 02:54:52.528 INFO  Auto-configuring branch 'main'
+2026-11-29T02:54:52.5295609Z 02:54:52.529 INFO  Load branch configuration (done) | time=3ms
+2026-11-29T02:54:52.5328100Z 02:54:52.532 INFO  Create analysis
+2026-11-29T02:54:52.8904236Z 02:54:52.889 INFO  Branch name: main, type: long
+2026-11-29T02:54:52.8905703Z 02:54:52.889 INFO  Create analysis (done) | time=356ms
+2026-11-29T02:54:53.2292770Z 02:54:53.228 INFO  Load quality profiles
+2026-11-29T02:54:53.5588681Z 02:54:53.558 INFO  Load quality profiles (done) | time=329ms
+2026-11-29T02:54:53.5789444Z 02:54:53.578 INFO  Load active rules
+2026-11-29T02:54:54.3055742Z 02:54:54.304 INFO  Load active rules (done) | time=726ms
+2026-11-29T02:54:54.5087522Z 02:54:54.508 INFO  Organization key: ramired2
+2026-11-29T02:54:54.5314872Z 02:54:54.531 INFO  Preprocessing files...
+2026-11-29T02:54:54.5757113Z 02:54:54.574 INFO  1 language detected in 6 preprocessed files (done) | time=43ms
+2026-11-29T02:54:54.5769072Z 02:54:54.575 INFO  0 files ignored because of inclusion/exclusion patterns
+2026-11-29T02:54:54.5770848Z 02:54:54.576 INFO  0 files ignored because of scm ignore settings
+2026-11-29T02:54:54.6610593Z 02:54:54.660 INFO  Loading plugins for detected languages
+2026-11-29T02:54:54.6620022Z 02:54:54.660 INFO  Load/download plugins
+2026-11-29T02:54:55.5482233Z 02:54:55.547 INFO  Load/download plugins (done) | time=887ms
+2026-11-29T02:54:55.8954051Z 02:54:55.894 INFO  Load project repositories
+2026-11-29T02:54:56.0551017Z 02:54:56.054 INFO  Load project repositories (done) | time=160ms
+2026-11-29T02:54:56.0875045Z 02:54:56.085 INFO  Indexing files...
+2026-11-29T02:54:56.0894022Z 02:54:56.086 INFO  Project configuration:
+2026-11-29T02:54:56.0895250Z 02:54:56.086 INFO    Excluded sources: **/build-wrapper-dump.json
+2026-11-29T02:54:56.1035258Z 02:54:56.099 INFO  6 files indexed (done) | time=13ms
+2026-11-29T02:54:56.1037413Z 02:54:56.102 INFO  Quality profile for py: Sonar way core
+2026-11-29T02:54:56.6832050Z 02:54:56.682 INFO  Dependency analysis skipped
+2026-11-29T02:54:56.6837457Z 02:54:56.682 INFO  ------------- Run sensors on module ramired2_CS763-proj
+2026-11-29T02:54:56.7481521Z 02:54:56.746 INFO  Load metrics repository
+2026-11-29T02:54:56.8818838Z 02:54:56.879 INFO  Load metrics repository (done) | time=131ms
+2026-11-29T02:54:56.8871812Z 02:54:56.885 INFO  Sensor cache enabled
+2026-11-29T02:54:56.8923986Z 02:54:56.890 INFO  Load sensor cache
+2026-11-29T02:54:57.9489509Z 02:54:57.948 INFO  Load sensor cache (665 KB) | time=1057ms
+2026-11-29T02:54:58.9122195Z 02:54:58.911 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+2026-11-29T02:54:58.9183789Z 02:54:58.917 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=6ms
+2026-11-29T02:54:58.9187891Z 02:54:58.918 INFO  Sensor Python Sensor [python]
+2026-11-29T02:54:59.1177938Z 02:54:59.116 INFO  Starting global symbols computation
+2026-11-29T02:54:59.1193902Z 02:54:59.118 INFO  2 source files to be analyzed
+2026-11-29T02:54:59.8640208Z 02:54:59.863 INFO  2/2 source files have been analyzed
+2026-11-29T02:54:59.8686510Z 02:54:59.866 INFO  Finished step global symbols computation in 748ms
+2026-11-29T02:54:59.9197520Z 02:54:59.918 INFO  Starting rules execution
+2026-11-29T02:54:59.9213429Z 02:54:59.919 INFO  2 source files to be analyzed
+2026-11-29T02:55:03.8182561Z 02:55:03.817 INFO  2/2 source files have been analyzed
+2026-11-29T02:55:03.8197213Z 02:55:03.817 INFO  Finished step rules execution in 3898ms
+2026-11-29T02:55:03.8198892Z 02:55:03.818 INFO  The Python analyzer was able to leverage cached data from previous analyses for 0 out of 2 files. These files were not parsed.
+2026-11-29T02:55:03.8208191Z 02:55:03.820 INFO  Sensor Python Sensor [python] (done) | time=4903ms
+2026-11-29T02:55:03.8212603Z 02:55:03.821 INFO  Sensor Cobertura Sensor for Python coverage [python]
+2026-11-29T02:55:03.8279464Z 02:55:03.827 INFO  Sensor Cobertura Sensor for Python coverage [python] (done) | time=6ms
+2026-11-29T02:55:03.8286869Z 02:55:03.828 INFO  Sensor PythonXUnitSensor [python]
+2026-11-29T02:55:03.8324673Z 02:55:03.832 INFO  Sensor PythonXUnitSensor [python] (done) | time=4ms
+2026-11-29T02:55:03.8328960Z 02:55:03.832 INFO  Sensor Python Dependency Sensor [python]
+2026-11-29T02:55:03.8358561Z 02:55:03.835 INFO  Sensor Python Dependency Sensor [python] (done) | time=3ms
+2026-11-29T02:55:03.8382074Z 02:55:03.836 INFO  Sensor Scan Manifest Module Properties Collector [commona3scontextcollector]
+2026-11-29T02:55:04.4730994Z 02:55:04.472 INFO  Sensor Scan Manifest Module Properties Collector [commona3scontextcollector] (done) | time=636ms
+2026-11-29T02:55:04.4739329Z 02:55:04.473 INFO  Sensor PythonModuleSecuritySensor [securitypythonfrontend]
+2026-11-29T02:55:04.4740696Z 02:55:04.473 INFO  Sensor PythonModuleSecuritySensor [securitypythonfrontend] (done) | time=0ms
+2026-11-29T02:55:04.4745363Z 02:55:04.474 INFO  Sensor Python HTML templates processing [securitypythonfrontend]
+2026-11-29T02:55:04.4789616Z 02:55:04.477 INFO  Sensor Python HTML templates processing [securitypythonfrontend] (done) | time=3ms
+2026-11-29T02:55:04.4807173Z 02:55:04.477 INFO  Sensor IaC hadolint report Sensor [iac]
+2026-11-29T02:55:04.4808012Z 02:55:04.478 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+2026-11-29T02:55:04.4808802Z 02:55:04.478 INFO  Sensor Java Config Sensor [iac]
+2026-11-29T02:55:04.4809984Z 02:55:04.479 INFO  There are no files to be analyzed for the Java language
+2026-11-29T02:55:04.4810545Z 02:55:04.480 INFO  Sensor Java Config Sensor [iac] (done) | time=0ms
+2026-11-29T02:55:04.4811154Z 02:55:04.480 INFO  Sensor IaC Docker Sensor [iac]
+2026-11-29T02:55:04.4830778Z 02:55:04.481 INFO  There are no files to be analyzed for the Docker language
+2026-11-29T02:55:04.4844248Z 02:55:04.482 INFO  Sensor IaC Docker Sensor [iac] (done) | time=2ms
+2026-11-29T02:55:04.4845321Z 02:55:04.482 INFO  Sensor IaC GitHub Actions Sensor [iac]
+2026-11-29T02:55:04.4846496Z 02:55:04.483 INFO  There are no files to be analyzed for the GitHub Actions language
+2026-11-29T02:55:04.4847771Z 02:55:04.483 INFO  Sensor IaC GitHub Actions Sensor [iac] (done) | time=1ms
+2026-11-29T02:55:04.4866892Z 02:55:04.485 INFO  Sensor IaC actionlint report Sensor [iac]
+2026-11-29T02:55:04.4867748Z 02:55:04.485 INFO  Sensor IaC actionlint report Sensor [iac] (done) | time=0ms
+2026-11-29T02:55:04.4873841Z 02:55:04.485 INFO  Sensor IaC Shell Sensor [iac]
+2026-11-29T02:55:04.4874839Z 02:55:04.486 INFO  There are no files to be analyzed for the Shell language
+2026-11-29T02:55:04.4875922Z 02:55:04.486 INFO  Sensor IaC Shell Sensor [iac] (done) | time=0ms
+2026-11-29T02:55:04.4876936Z 02:55:04.486 INFO  Sensor EnterpriseTextAndSecretsSensor [textenterprise]
+2026-11-29T02:55:04.4999597Z 02:55:04.499 INFO  Available processors: 4
+2026-11-29T02:55:04.5000269Z 02:55:04.499 INFO  Using 4 threads for analysis.
+2026-11-29T02:55:04.8997291Z 02:55:04.898 INFO  The following rules are activated in the quality profile but will not raise any issue, because they are being rolled out progressively: secrets:S8135, secrets:S8136. You can enable it by setting: sonar.featureflag.cloud-security-enable-secrets-S8135, sonar.featureflag.cloud-security-enable-secrets-S8136 to true.
+2026-11-29T02:55:04.9826757Z 02:55:04.982 INFO  Start fetching files for the text and secrets analysis
+2026-11-29T02:55:04.9903920Z 02:55:04.989 INFO  Using Git CLI to retrieve dirty files
+2026-11-29T02:55:05.0046933Z 02:55:05.003 INFO  Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+2026-11-29T02:55:05.0064959Z 02:55:05.006 INFO  Starting the text and secrets analysis
+2026-11-29T02:55:05.0095811Z 02:55:05.009 INFO  2 source files to be analyzed for the text and secrets analysis
+2026-11-29T02:55:05.1386738Z 02:55:05.137 INFO  2/2 source files have been analyzed for the text and secrets analysis
+2026-11-29T02:55:05.1409519Z 02:55:05.140 INFO  Start fetching files for the binary file analysis
+2026-11-29T02:55:05.1410505Z 02:55:05.140 INFO  There are no files to be analyzed for the binary file analysis
+2026-11-29T02:55:05.1493928Z 02:55:05.148 INFO  Sensor EnterpriseTextAndSecretsSensor [textenterprise] (done) | time=664ms
+2026-11-29T02:55:05.1517999Z 02:55:05.151 INFO  Sensor javabugs [dbd]
+2026-11-29T02:55:05.1600520Z 02:55:05.159 INFO  No IR files have been included for analysis.
+2026-11-29T02:55:05.1609163Z 02:55:05.160 INFO  Sensor javabugs [dbd] (done) | time=10ms
+2026-11-29T02:55:05.1625549Z 02:55:05.161 INFO  Sensor pythonbugs [dbd]
+2026-11-29T02:55:05.2187465Z 02:55:05.217 INFO  Analyzing 40/64 functions to detect bugs.
+2026-11-29T02:55:05.7269412Z 02:55:05.725 INFO  Sensor pythonbugs [dbd] (done) | time=564ms
+2026-11-29T02:55:05.7293916Z 02:55:05.726 INFO  Sensor PythonSecuritySensor [security]
+2026-11-29T02:55:05.7338121Z 02:55:05.733 INFO  32 taint analysis rules enabled.
+2026-11-29T02:55:06.4259087Z 02:55:06.425 INFO  Analyzing 7821 UCFGs to detect vulnerabilities.
+2026-11-29T02:55:07.2248572Z 02:55:07.223 INFO  All rules entry points : 12
+2026-11-29T02:55:07.2267970Z 02:55:07.224 INFO  Retained UCFGs : 66
+2026-11-29T02:55:07.2602205Z 02:55:07.259 INFO  0 / 66 UCFGs simulated, memory usage: 786 MB
+2026-11-29T02:55:07.4892616Z 02:55:07.488 INFO  48 / 66 UCFGs simulated, memory usage: 804 MB
+2026-11-29T02:55:07.5128044Z 02:55:07.511 INFO  python security sensor: Begin: 2026-11-29T02:55:05.728461906Z, End: 2026-11-29T02:55:07.508466573Z, Duration: 00:00:01.780
+2026-11-29T02:55:07.5165342Z   Resolve files to analyze: Begin: 2026-11-29T02:55:05.732913503Z, End: 2026-11-29T02:55:05.733849846Z, Duration: 00:00:00.000
+2026-11-29T02:55:07.5167318Z   Load type hierarchy and UCFGs: Begin: 2026-11-29T02:55:05.733960593Z, End: 2026-11-29T02:55:06.424849614Z, Duration: 00:00:00.690
+2026-11-29T02:55:07.5168997Z     Load type hierarchy: Begin: 2026-11-29T02:55:05.733965733Z, End: 2026-11-29T02:55:05.828692914Z, Duration: 00:00:00.094
+2026-11-29T02:55:07.5170707Z     Load UCFGs: Begin: 2026-11-29T02:55:05.828793292Z, End: 2026-11-29T02:55:06.424785855Z, Duration: 00:00:00.595
+2026-11-29T02:55:07.5172207Z   Check cache: Begin: 2026-11-29T02:55:06.425850729Z, End: 2026-11-29T02:55:06.426613627Z, Duration: 00:00:00.000
+2026-11-29T02:55:07.5173852Z     Load cache: Begin: 2026-11-29T02:55:06.426253413Z, End: 2026-11-29T02:55:06.426275875Z, Duration: 00:00:00.000
+2026-11-29T02:55:07.5175409Z   Create runtime call graph: Begin: 2026-11-29T02:55:06.426655626Z, End: 2026-11-29T02:55:06.833241735Z, Duration: 00:00:00.406
+2026-11-29T02:55:07.5177058Z     Variable Type Analysis #1: Begin: 2026-11-29T02:55:06.427191650Z, End: 2026-11-29T02:55:06.661010243Z, Duration: 00:00:00.233
+2026-11-29T02:55:07.5178800Z       Create runtime type propagation graph: Begin: 2026-11-29T02:55:06.427928219Z, End: 2026-11-29T02:55:06.534007889Z, Duration: 00:00:00.106
+2026-11-29T02:55:07.5180601Z       Run SCC (Tarjan) on 18297 nodes: Begin: 2026-11-29T02:55:06.534319172Z, End: 2026-11-29T02:55:06.567721924Z, Duration: 00:00:00.033
+2026-11-29T02:55:07.5182812Z       Propagate runtime types to strongly connected components: Begin: 2026-11-29T02:55:06.567833583Z, End: 2026-11-29T02:55:06.660936334Z, Duration: 00:00:00.093
+2026-11-29T02:55:07.5184887Z     Variable Type Analysis #2: Begin: 2026-11-29T02:55:06.664488396Z, End: 2026-11-29T02:55:06.827990501Z, Duration: 00:00:00.163
+2026-11-29T02:55:07.5186657Z       Create runtime type propagation graph: Begin: 2026-11-29T02:55:06.664500950Z, End: 2026-11-29T02:55:06.738740727Z, Duration: 00:00:00.074
+2026-11-29T02:55:07.5188452Z       Run SCC (Tarjan) on 17850 nodes: Begin: 2026-11-29T02:55:06.738837529Z, End: 2026-11-29T02:55:06.763438247Z, Duration: 00:00:00.024
+2026-11-29T02:55:07.5190377Z       Propagate runtime types to strongly connected components: Begin: 2026-11-29T02:55:06.763520041Z, End: 2026-11-29T02:55:06.827908708Z, Duration: 00:00:00.064
+2026-11-29T02:55:07.5192229Z   Load config: Begin: 2026-11-29T02:55:06.833317106Z, End: 2026-11-29T02:55:07.139664738Z, Duration: 00:00:00.306
+2026-11-29T02:55:07.5193970Z   Compute entry points: Begin: 2026-11-29T02:55:07.139728407Z, End: 2026-11-29T02:55:07.223300719Z, Duration: 00:00:00.083
+2026-11-29T02:55:07.5195458Z   Slice call graph: Begin: 2026-11-29T02:55:07.223508528Z, End: 2026-11-29T02:55:07.226526650Z, Duration: 00:00:00.003
+2026-11-29T02:55:07.5197105Z   Live variable analysis: Begin: 2026-11-29T02:55:07.226582896Z, End: 2026-11-29T02:55:07.256417125Z, Duration: 00:00:00.029
+2026-11-29T02:55:07.5198729Z   Taint analysis for python: Begin: 2026-11-29T02:55:07.256648007Z, End: 2026-11-29T02:55:07.487808137Z, Duration: 00:00:00.231
+2026-11-29T02:55:07.5200351Z   Report issues: Begin: 2026-11-29T02:55:07.487869752Z, End: 2026-11-29T02:55:07.491895601Z, Duration: 00:00:00.004
+2026-11-29T02:55:07.5201878Z   Store cache: Begin: 2026-11-29T02:55:07.493106689Z, End: 2026-11-29T02:55:07.507525961Z, Duration: 00:00:00.014
+2026-11-29T02:55:07.5203833Z 02:55:07.513 INFO  python security sensor peak memory (pre-GC, max allocation pressure): no GC cycle occurred during analysis
+2026-11-29T02:55:07.5205666Z 02:55:07.513 INFO  python security sensor peak memory (post-GC, max live footprint): no GC cycle occurred during analysis
+2026-11-29T02:55:07.5207164Z 02:55:07.513 INFO  Sensor PythonSecuritySensor [security] (done) | time=1785ms
+2026-11-29T02:55:07.5208262Z 02:55:07.514 INFO  Sensor DBD End of Execution [dbd]
+2026-11-29T02:55:07.5209239Z 02:55:07.514 INFO  Sensor DBD End of Execution [dbd] (done) | time=0ms
+2026-11-29T02:55:07.5253296Z 02:55:07.524 INFO  ------------- Run sensors on project
+2026-11-29T02:55:07.7120018Z 02:55:07.710 INFO  Sensor BOMSensor [bom]
+2026-11-29T02:55:07.7159797Z 02:55:07.711 INFO  Skipping BOMSensor: CBOM generation is not available
+2026-11-29T02:55:07.7218700Z 02:55:07.711 INFO  Sensor BOMSensor [bom] (done) | time=0ms
+2026-11-29T02:55:07.7219949Z 02:55:07.711 INFO  Sensor SonarPython A3S Context Collector [python]
+2026-11-29T02:55:07.7221155Z 02:55:07.711 INFO  Sensor SonarPython A3S Context Collector [python] (done) | time=0ms
+2026-11-29T02:55:07.7222397Z 02:55:07.712 INFO  Sensor pySecurityContextCollectorSensor [security]
+2026-11-29T02:55:07.7223805Z 02:55:07.715 INFO  Sensor pySecurityContextCollectorSensor [security] (done) | time=0ms
+2026-11-29T02:55:07.7225139Z 02:55:07.715 INFO  Sensor Scan Manifest A3S Context Collector [commona3scontextcollector]
+2026-11-29T02:55:07.7226675Z 02:55:07.716 INFO  Sensor Scan Manifest A3S Context Collector [commona3scontextcollector] (done) | time=0ms
+2026-11-29T02:55:07.7228058Z 02:55:07.716 INFO  Sensor CveReachabilitySensor [cvereachability]
+2026-11-29T02:55:07.7229247Z 02:55:07.716 INFO  Skipping CveReachabilitySensor: CVE reachability feature is not available.
+2026-11-29T02:55:07.7230542Z 02:55:07.716 INFO  Sensor CveReachabilitySensor [cvereachability] (done) | time=0ms
+2026-11-29T02:55:07.7231645Z 02:55:07.716 INFO  Sensor IaC Project Sensor [iac]
+2026-11-29T02:55:07.7232546Z 02:55:07.717 INFO  Sensor IaC Project Sensor [iac] (done) | time=1ms
+2026-11-29T02:55:07.7234496Z 02:55:07.717 INFO  Sensor PythonArchitectureSensor [architecture]
+2026-11-29T02:55:07.7235578Z 02:55:07.717 INFO  Architecture analysis is enabled.
+2026-11-29T02:55:07.7236915Z 02:55:07.721 INFO  Found 1 potential Udg file location(s) for "py" in "/home/runner/work/CS763-proj/CS763-proj/.scannerwork"
+2026-11-29T02:55:07.7238453Z 02:55:07.721 INFO  - /home/runner/work/CS763-proj/CS763-proj/.scannerwork/architecture/py
+2026-11-29T02:55:07.8455348Z 02:55:07.845 INFO  * Protobuf reading starting | memory total=1434 | free=584 | used=849 (MB)
+2026-11-29T02:55:07.8461685Z 02:55:07.845 INFO  * Reading SonarArchitecture UDG data from "/home/runner/work/CS763-proj/CS763-proj/.scannerwork/architecture/py"
+2026-11-29T02:55:07.9084298Z 02:55:07.907 INFO  * Files successfully loaded: "1" out of "1"
+2026-11-29T02:55:07.9085260Z 02:55:07.907 INFO  * Purging externals (components not scanned) from graphs
+2026-11-29T02:55:07.9093708Z 02:55:07.908 INFO  * Purging excluded nodes from graphs
+2026-11-29T02:55:07.9099883Z 02:55:07.909 INFO  * Protobuf reading complete | memory total=1434 | free=578 | used=855 (MB)
+2026-11-29T02:55:07.9207704Z 02:55:07.920 INFO  * Build architecture.graph.py.file_graph.default_perspective hierarchy graph complete (filtered=false) | memory total=1434 | free=576 | used=857 (MB)
+2026-11-29T02:55:07.9899251Z 02:55:07.989 INFO  No directives configured
+2026-11-29T02:55:07.9960507Z 02:55:07.995 INFO  * No intended architecture defined or detected, using an empty model
+2026-11-29T02:55:08.1000163Z 02:55:08.099 INFO  Boundary detection is disabled.
+2026-11-29T02:55:08.1111736Z 02:55:08.110 INFO  Sensor PythonArchitectureSensor [architecture] (done) | time=396ms
+2026-11-29T02:55:08.1119957Z 02:55:08.110 INFO  Sensor Architecture Agentic Analysis Context [architecture]
+2026-11-29T02:55:08.1121322Z 02:55:08.110 INFO  Sensor Architecture Agentic Analysis Context [architecture] (done) | time=0ms
+2026-11-29T02:55:08.1122496Z 02:55:08.110 INFO  Sensor Zero Coverage Sensor
+2026-11-29T02:55:08.1214160Z 02:55:08.119 INFO  Sensor Zero Coverage Sensor (done) | time=8ms
+2026-11-29T02:55:08.1221650Z 02:55:08.121 INFO  Sensor Architecture Telemetry [architecture]
+2026-11-29T02:55:08.1230979Z 02:55:08.121 INFO  Sensor Architecture Telemetry [architecture] (done) | time=0ms
+2026-11-29T02:55:08.1239223Z 02:55:08.121 INFO  ------------- Gather SCA dependencies on project
+2026-11-29T02:55:08.1265480Z 02:55:08.126 INFO  CPD Executor Calculating CPD for 1 file
+2026-11-29T02:55:08.1383794Z 02:55:08.137 INFO  CPD Executor CPD calculation finished (done) | time=11ms
+2026-11-29T02:55:08.1396139Z 02:55:08.138 INFO  SCM Publisher SCM provider for this project is: git
+2026-11-29T02:55:08.1402140Z 02:55:08.139 INFO  SCM Publisher 2 source files to be analyzed
+2026-11-29T02:55:08.3994543Z 02:55:08.396 INFO  SCM Publisher 2/2 source files have been analyzed (done) | time=255ms
+2026-11-29T02:55:08.4084093Z 02:55:08.406 INFO  SCM revision ID '6b92bfe5be9669c53592595e1e655a1e103f2845'
+2026-11-29T02:55:13.0506702Z 02:55:13.049 INFO  Analysis report generated in 4649ms, dir size=367 KB
+2026-11-29T02:55:13.0686036Z 02:55:13.067 INFO  Analysis report compressed in 17ms, zip size=73 KB
+2026-11-29T02:55:13.4749252Z 02:55:13.474 INFO  Analysis report uploaded in 407ms
+2026-11-29T02:55:13.4758758Z 02:55:13.475 INFO  ANALYSIS SUCCESSFUL, you can find the results at: https://sonarcloud.io/dashboard?id=ramired2_CS763-proj&branch=main
+2026-11-29T02:55:13.4760869Z 02:55:13.475 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+2026-11-29T02:55:13.4762691Z 02:55:13.475 INFO  More about the report processing at https://sonarcloud.io/api/ce/task?id=AaIlOmPNyqDqLaiZf9Ky
+2026-11-29T02:55:14.4175405Z 02:55:14.417 INFO  Successfully sent architecture data
+2026-11-29T02:55:14.4176040Z 02:55:14.417 INFO  ------------- Upload SCA dependency files
+2026-11-29T02:55:15.4464201Z 02:55:15.444 INFO  Sensor cache published successfully
+2026-11-29T02:55:15.6471990Z 02:55:15.645 INFO  Analysis total time: 29.452 s
+2026-11-29T02:55:15.6817315Z 02:55:15.680 INFO  SonarScanner Engine completed successfully
+2026-11-29T02:55:15.8004232Z 02:55:15.799 INFO  EXECUTION SUCCESS
+2026-11-29T02:55:15.8009915Z 02:55:15.800 INFO  Total time: 35.781s
+2026-11-29T02:55:16.1508460Z Post job cleanup.
+2026-11-29T02:55:16.2712385Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-a7bc60b9291f1d8c4c46c63437cd1786abdf0b473350970687b98a19b79f2998, not saving cache.
+2026-11-29T02:55:16.2714856Z (node:3096) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T02:55:16.2716545Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T02:55:16.2867041Z Post job cleanup.
+2026-11-29T02:55:16.3778232Z [command]/usr/bin/git version
+2026-11-29T02:55:16.3858923Z git version 2.56.1
+2026-11-29T02:55:16.3900266Z Temporarily overriding HOME='/home/runner/work/_temp/3f2ee930-450e-4e6f-bcb3-da8ec2fc90dc' before making global git config changes
+2026-11-29T02:55:16.3901667Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T02:55:16.3906191Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CS763-proj/CS763-proj
+2026-11-29T02:55:16.3955410Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T02:55:16.3997063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T02:55:16.4343479Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T02:55:16.4380476Z http.https://github.com/.extraheader
+2026-11-29T02:55:16.4397000Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T02:55:16.4458000Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T02:55:16.5004136Z Cleaning up orphan processes
+2026-11-29T02:55:16.5371604Z Terminate orphan process: pid (2858) (dirmngr)
+2026-11-29T02:55:16.5466274Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
