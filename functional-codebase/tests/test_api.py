@@ -18,7 +18,6 @@ from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
-
 from app.main import (
     API_PREFIX,
     app,
