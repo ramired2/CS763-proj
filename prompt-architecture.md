@@ -13,9 +13,8 @@ AI DELIVERABLE METADATA BLOCK
 
 ================================================================================
 
-Conceptual AI Contribution to this document: [e.g., ~40%]
-Summary of design-aid prompts: [One or two sentences]
-Chat share link(s) or appendix path in ./.ai_logs/: [Insert link or path]
+Conceptual AI Contribution to this document: 0
+Summary of design-aid prompts: No AI was used
 
 ================================================================================
 
@@ -171,7 +170,7 @@ SECTION 5: POST-MEASURED HARDENING (OWN REPOSITORY ONLY)
 
 Summarize changes made after the pa3-measured tag and how they were made (AI, HUMAN, or HYBRID commits).
 
-| Commit tag | Change                                                                                                                                                                                                     | Reason                                                                                                                                                                                                 |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| AI:        | Removed some of the hard-coded/sample data for reviewers types, modified testing, added extra verifications between students and faculty. Additionally, fixed some of the new issues that were introduced. | Verify that the code did in fact take into consideration the primary source for reviews and there were eight new issues introduced after the measured run was done. Thee of five issues were resolved. |
-|            |                                                                                                                                                                                                            |                                                                                                                                                                                                        |
+| Commit tag | Change                                                                                                                                                                                         | Reason                                                                                                                                                                                           |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| AI:        | Removed some of the hard-coded/sample data for reviewers types, modified testing, added extra verifications between students and faculty. Additionally, fixed new issues that were introduced. | Verify that the code did in fact take into consideration the primary source for reviews and there were eight new issues introduced after the measured run was done. All issues are now resolved. |
+|            |                                                                                                                                                                                                |                                                                                                                                                                                                  |

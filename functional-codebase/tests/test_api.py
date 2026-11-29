@@ -18,9 +18,6 @@ from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric import ec, rsa
-from fastapi.testclient import TestClient
 
 from app.main import (
     API_PREFIX,
@@ -29,6 +26,9 @@ from app.main import (
     load_database_state,
     rate_limit_buckets,
 )
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec, rsa
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 ISSUER = "https://tests.example"
