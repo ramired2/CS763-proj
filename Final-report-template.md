@@ -14,14 +14,14 @@
 ### 2.1 Master Defect Density Comparison (SAST vs. DAST vs. Manual)
 Complete the comparative telemetry matrix below using your Phase 2 (Naive) vs. Phase 3 (Secure) scan outputs:
 
-| Metric / Testing Layer | Phase 2 (Naive Build) | Phase 3 (Secure Build) | Delta (% Reduction) |
-| :--- | :--- | :--- | :--- |
-| **Total Lines of Code (LOC)** | | | |
-| **SAST True Positives (Semgrep CWEs)** | | | |
-| **Code Quality / Maintainability (SonarQube Smells)** | | | |
-| **DAST Automated Alerts (OWASP ZAP High/Med)** | | | |
-| **API Fuzzer Unhandled Crashes (`500` Errors)** | | | |
-| **Manually Verified Exploitable Flaws (PoCs)** | | | |
+| Metric / Testing Layer                                | Phase 2 (Naive Build) | Phase 3 (Secure Build) | Delta (% Reduction) |
+| :---------------------------------------------------- | :-------------------- | :--------------------- | :------------------ |
+| **Total Lines of Code (LOC)**                         |                       |                        |                     |
+| **SAST True Positives (Semgrep CWEs)**                |                       |                        |                     |
+| **Code Quality / Maintainability (SonarQube Smells)** |                       |                        |                     |
+| **DAST Automated Alerts (OWASP ZAP High/Med)**        |                       |                        |                     |
+| **API Fuzzer Unhandled Crashes (`500` Errors)**       |                       |                        |                     |
+| **Manually Verified Exploitable Flaws (PoCs)**        |                       |                        |                     |
 
 ### 2.2 Automated DAST Scan Triage (OWASP ZAP & Fuzzer Breakdown)
 Summarize the raw findings exported into your `dast-scan-results/` directory by separating real runtime threats from scanner noise:
