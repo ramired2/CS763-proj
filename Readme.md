@@ -13,14 +13,14 @@
 
 * **OpenAPI/Swagger Definition Fed to Scanner:**  
 For both the naive and secure phases `/openapi.json` were used.
-Phase 2: Naive - `http://localhost:8008/openapi.json`
-Phase 3: Secure - `http://localhost:8000/openapi.json`
+* Phase 2: Naive - `http://localhost:8008/openapi.json`
+* Phase 3: Secure - `http://localhost:8000/openapi.json`
 
 * **Authentication Context Provided to Scanner:** 
 A token for a valid faculty_instructor `faculty-501` created by the JWT mock token issuer was used. 
 
 * **Scan Policy / Intensity:**
-Phase 3: 
+Phase 3:   
 Terminal results
 ```
 ...
@@ -54,3 +54,12 @@ PASS: Script Active Scan Rules [50000]
 ...
 PASS: Path Traversal [6]
 ```
+
+### Full Terminal Results
+Phase 2
+![](PA4-supporting/insecure.png)
+![](PA4-supporting/insecure2.png)
+<br><br>
+Phase 3
+![](PA4-supporting/secure.png)
+![](PA4-supporting/secure2.png)
