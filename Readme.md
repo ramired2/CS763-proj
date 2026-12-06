@@ -57,9 +57,9 @@ PASS: Path Traversal [6]
 
 ### Full Terminal Results
 Phase 2
-![](PA4-supporting/insecure.png)
-![](PA4-supporting/insecure2.png)
+![results from owsap](PA4-supporting/insecure.png)
+![results from owsap](PA4-supporting/insecure2.png)
 <br><br>
 Phase 3
-![](PA4-supporting/secure.png)
-![](PA4-supporting/secure2.png)
+![results from owsap](PA4-supporting/secure.png)
+![results from owsap](PA4-supporting/secure2.png)
