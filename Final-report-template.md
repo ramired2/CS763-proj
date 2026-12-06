@@ -104,8 +104,7 @@ As for domain-specific business logic abuses, Phase two did have some checks put
 not allowing negative values for review scores or rubric criteria, at least one criteria per rubric, 
 and at least one reviewed score for a review. What it failed to take into account was setting a max 
 length for the feedback in a review and that a reviews scores are not above the max score, although it does set a minimum.
-For phase three, there is a check that a score be within the range of 0-1000, but it doesn't 
-necessarily check that the value is within 0- specific max score set in the rubric. 
+For phase three, this is rectified.
 
 
 ### 3.2 Static vs. Dynamic Detection & Why the AI Agent Failed
