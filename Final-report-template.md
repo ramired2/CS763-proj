@@ -19,7 +19,7 @@ delete or modify a user B's review as they are not authorized to do so. Changes 
 a decentralized authentication and authorization middleware layer, asymmetric key signature verification and deep row-level authorization for reviews, 
 and using RS256 or ES256 verification for signature verifications.
 
-* **Mandatory AI Contribution Summary:**<br>
+**Mandatory AI Contribution Summary:**<br>
 Across the entire project, over 95% of the code was produced by the AI agent. In terms of manual patches, it mainly dealt 
 with minor errors detailed in the pipeline logs such as lint errors or some failed test/security check. The prompts 
 created along with their responses are in `/.ai_logs/`.
@@ -45,16 +45,12 @@ created along with their responses are in `/.ai_logs/`.
 | **Medium Risk** *(e.g., Missing Security Headers)* |       0       |       0       |            0             |            0             |
 | **Low / Informational**                            |     2 / 3     |     2 / 3     |            2             |            0             |
 
-* **Confirmed True Positives:** <br>
-
-In the Phase 2 container there were two low risk level vulnerabilities found, one was a Cross-Origin-Resource-Policy Header Missing or Invalid and the other was X-Content-Type-Options Header Missing.
+**Confirmed True Positives:** In the Phase 2 container there were two low risk level vulnerabilities found, one was a Cross-Origin-Resource-Policy Header Missing or Invalid and the other was X-Content-Type-Options Header Missing.
 Both of these issues were also raised in Phase 3, although the amount of instances it appeared at differed. In Phase 2, there were three instances of `Cross-Origin-Resource-Policy Header Missing or Invalid` 
 while there was two in Phase 3. It is important to note for both pases, the `/health` check and `/openapi.json` call made up two instances. As for `X-Content-Type-Options Header Missing`, in
  Phase 2, there were 3 instances and then two in Phase 3. Similar to the `Cross-Origin-Resource-Policy Header Missing or Invalid` issue, two of the instances are from the `/health` and `/openai.json` calls.
 
-* **Filtered False Positives:** <br>
-
-There were no identified false positives from either reports. That being said there were 3 Informational issues, one states a warning that some pathways were 
+**Filtered False Positives:** There were no identified false positives from either reports. That being said there were 3 Informational issues, one states a warning that some pathways were 
 returning 400 type error which is necessary for invalid authentication/authorization or input validation purposes. There was another Informational issue detailing it 
 would be useful to cache components if they to not contain sensitiv or user-specific data, however given the purpose of Domain three's service, this 
 would not be advised. The final Informational warns of storable and cacheable content. The added authentication security should help with any potential issues on this 
@@ -64,8 +60,7 @@ part.
 
 ## 3. Hybrid Penetration Testing & Root-Cause Analysis
 ### 3.1 Scanner-Guided vs. Threat-Model-Guided Exploitation
-* **Track A — Scanner-Guided Exploits (1–2 PoCs):** <br>
-Describe how you turned high-severity DAST alerts or fuzzer crashes into reproducible `cURL`/script exploits to prove actual runtime compromise.
+**Track A — Scanner-Guided Exploits (1–2 PoCs):**
 
 There were no high-security DAST alerts, however, using previous issues identified in Phase 2, cURL exploits were built from there.
 The first exploit explores what will happen if a student student-001 attempts to delete 
@@ -95,8 +90,7 @@ The final exploit case explores what happens if a malicious user atempts
 to spoof as a user with an incorrect token. The cURL was created using a negative token from 
 the mock token issuer from Phase 3 when trying to retrieve a user's review.
 
-* **Track B — Threat-Model-Guided Exploits (2+ PoCs):** <br>
-For phase two, it was much easier to take advantage of architectural blind spots that the scanners 
+**Track B — Threat-Model-Guided Exploits (2+ PoCs):** For phase two, it was much easier to take advantage of architectural blind spots that the scanners 
 missed. For `CWE-639` there were no authorization checks for a valid user could access and delete 
 another user's review. Anyone could also create, modify, or delete a rubric or generate report summaries. 
 In phase three this was patched, there is likely still numerous complex ways to take advantage of server 
